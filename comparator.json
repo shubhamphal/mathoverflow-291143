@@ -1,0 +1,37 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Mathoverflow291143.rolling_height_eq_widthFun",
+    "Mathoverflow291143.strictlyConvexBody_supportCurve_unique",
+    "Mathoverflow291143.smoothBoundary_iff_strictMono_arcLength",
+    "Mathoverflow291143.rollingWidth_euclideanCircle",
+    "Mathoverflow291143.isRollingWidthFunction_iff_cauchySine",
+    "Mathoverflow291143.corner_strictlyConvexBody_iff_angleProfile",
+    "Mathoverflow291143.corner_reuleauxTriangle_and_lens_dichotomy",
+    "Mathoverflow291143.isC2PlusRollingWidth_iff_curvatureInvolution",
+    "Mathoverflow291143.isowidth_fiber_cone_bijection",
+    "Mathoverflow291143.rollingWidth_regularity_transfer",
+    "Mathoverflow291143.centrallySymmetric_iff_halfShift_and_chordLaw",
+    "Mathoverflow291143.asymmetric_harmonic_breaks_halfPeriod",
+    "Mathoverflow291143.centrallySymmetric_rollingWidth_congruent_iff",
+    "Mathoverflow291143.piecewiseStrictlyMonotone_rollingWidth_congruent_iff",
+    "Mathoverflow291143.flatArc_rollingWidth_nonrigidity",
+    "Mathoverflow291143.rollingWidth_range_and_multiplicity",
+    "Mathoverflow291143.rollingWidth_universal_moment_identity",
+    "Mathoverflow291143.rollingWidth_mean_area_inequality",
+    "Mathoverflow291143.directionalWidth_not_rollingWidth",
+    "Mathoverflow291143.rollingWidth_harmonic_log_and_Lp_bounds",
+    "Mathoverflow291143.rollingWidth_Lp_local_threshold_seven",
+    "Mathoverflow291143.rollingWidth_Lp_subcritical_symmetry_breaking",
+    "Mathoverflow291143.rollingWidth_antipodal_trough_inequality",
+    "Mathoverflow291143.smooth_decoy_not_rollingWidth",
+    "Mathoverflow291143.rolling_width_characterization_summary"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

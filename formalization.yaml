@@ -1,0 +1,487 @@
+version: "v0.4"
+
+project:
+  name: "mathoverflow-291143"
+  description: >-
+    Self-contained Lean 4 formalization answering MathOverflow question 291143 (posed by Joseph
+    O'Rourke, with comments by Gerhard Paseman and Deane Yang) on characterizing rolling-width
+    functions of compact strictly convex planar bodies of unit perimeter: planar rolling kinematics,
+    support-curve rectification, and smooth-boundary equivalence; necessary and sufficient
+    Cauchy-sine self-convolution characterization and cornered strictly convex body extension
+    (with Reuleaux triangle versus circular lens dichotomy); intrinsic C^2_+ curvature-involution
+    ODE characterization, open-cone isowidth fiber bijection, sharp regularity transfer, central
+    symmetry, and third-harmonic half-period breaking; Euclidean congruence rigidity (centrally
+    symmetric and piecewise strictly monotone) versus flat-arc non-rigidity continua; sharp range,
+    fourfold multiplicity, universal C^1 moment identity, mixed-area and Wirtinger bounds,
+    directional-width separation, harmonic Fisher identity, global L^p bounds on (-infty, 2], sharp
+    local L^p threshold p = 7, and subcritical global L^p symmetry breaking for p >= 13/2; and
+    sharp antipodal trough-curvature obstruction excluding smooth 1/2-periodic decoys.
+  authors:
+    - "Shubham Milind Phal"
+    - "Gemini (Google DeepMind)"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Shubham Milind Phal"
+
+classification:
+  arxiv:
+    - "math.DG"
+    - "math.MG"
+  msc2020:
+    - "52A10"
+    - "52A38"
+    - "52A40"
+    - "53A04"
+
+sources:
+  - id: "proof-paper"
+    type: "original-proof"
+    title: "Characterization, Rigidity, and Functional Inequalities for Rolling-Width Functions of Planar Convex Bodies"
+    authors:
+      - "Shubham Milind Phal"
+      - "Gemini (Google DeepMind)"
+    location: "paper/mathoverflow_291143.pdf"
+    relationship: "other"
+    license: "Apache-2.0"
+    author_endorsement: "participated"
+    note: >-
+      Complete 27-page proof and exposition included in paper/mathoverflow_291143.tex and
+      paper/mathoverflow_291143.pdf with line-anchored correspondence to all 58 public declarations
+      in Mathoverflow291143.lean.
+  - id: "mathoverflow-291143"
+    type: "other"
+    title: "Rolling/width functions: Characterization?"
+    authors:
+      - "Joseph O'Rourke"
+    location: "https://mathoverflow.net/questions/291143"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      MathOverflow question 291143 (asked January 20, 2018, last edited January 22, 2018, with
+      comments by Gerhard Paseman and Deane Yang), asking what properties characterize the
+      1-periodic upper horizontal support height function f(x) of a smooth compact strictly convex
+      planar body of unit perimeter rolling without slipping along the x-axis.
+  - id: "https://doi.org/10.1007/BF01458221"
+    type: "article"
+    title: "Konvexe Bereiche gegebener konstanter Breite und kleinsten Inhalts"
+    authors:
+      - "W. Blaschke"
+    location: "https://doi.org/10.1007/BF01458221"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+  - id: "https://doi.org/10.1007/978-3-642-47404-0"
+    type: "book"
+    title: "Theorie der konvexen Koerper"
+    authors:
+      - "T. Bonnesen"
+      - "W. Fenchel"
+    location: "https://doi.org/10.1007/978-3-642-47404-0"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+  - id: "https://doi.org/10.4310/jdg/1214428822"
+    type: "article"
+    title: "Symmetries of surfaces of constant width"
+    authors:
+      - "J. P. Fillmore"
+    location: "https://doi.org/10.4310/jdg/1214428822"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+  - id: "https://doi.org/10.1017/CBO9781107341029"
+    type: "book"
+    title: "Geometric Tomography"
+    authors:
+      - "R. J. Gardner"
+    location: "https://doi.org/10.1017/CBO9781107341029"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+  - id: "https://doi.org/10.1017/CBO9780511530005"
+    type: "book"
+    title: "Geometric Applications of Fourier Series and Spherical Harmonics"
+    authors:
+      - "H. Groemer"
+    location: "https://doi.org/10.1017/CBO9780511530005"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+  - id: "https://doi.org/10.1080/0025570X.1992.11996043"
+    type: "article"
+    title: "Roads and wheels"
+    authors:
+      - "L. Hall"
+      - "S. Wagon"
+    location: "https://doi.org/10.1080/0025570X.1992.11996043"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+  - id: "https://doi.org/10.1090/pspum/007/0154185"
+    type: "article"
+    title: "Convex curves of constant Minkowski breadth"
+    authors:
+      - "P. C. Hammer"
+    location: "https://doi.org/10.1090/pspum/007/0154185"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+  - id: "https://doi.org/10.1007/BF02882234"
+    type: "article"
+    title: "Reconstruction of a plane convex body from the curvature of its boundary"
+    authors:
+      - "M. Kallay"
+    location: "https://doi.org/10.1007/BF02882234"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+  - id: "https://doi.org/10.1007/978-3-030-03868-7"
+    type: "book"
+    title: "Bodies of Constant Width: An Introduction to Convex Geometry with Applications"
+    authors:
+      - "H. Martini"
+      - "L. Montejano"
+      - "D. Oliveros"
+    location: "https://doi.org/10.1007/978-3-030-03868-7"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+  - id: "https://doi.org/10.2307/1968423"
+    type: "article"
+    title: "Notes on differential geometry"
+    authors:
+      - "A. P. Mellish"
+    location: "https://doi.org/10.2307/1968423"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+  - id: "https://doi.org/10.1007/BF01445180"
+    type: "article"
+    title: "Volumen und Oberflaeche"
+    authors:
+      - "H. Minkowski"
+    location: "https://doi.org/10.1007/BF01445180"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+  - id: "https://doi.org/10.1017/CBO9781139003858"
+    type: "book"
+    title: "Convex Bodies: The Brunn-Minkowski Theory"
+    authors:
+      - "R. Schneider"
+    location: "https://doi.org/10.1017/CBO9781139003858"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+
+status:
+  scope: >-
+    Complete sorry-free formalization resolving MathOverflow 291143 across smooth, cornered, and
+    C^2_+ strictly convex planar bodies of unit perimeter, including planar rolling kinematics,
+    universal Cauchy-sine integral characterization, cornered extension with Reuleaux triangle and
+    circular lens dichotomy, intrinsic C^2_+ curvature-involution ODE characterization, open-cone
+    isowidth fiber parameterization, regularity transfer and C^2_+ \ C^3 sharpness, central
+    symmetry and antipodal chord law, third-harmonic symmetry breaking, symmetric and piecewise
+    strictly monotone congruence rigidity, flat-arc non-rigidity continua, sharp range and fourfold
+    multiplicity, universal C^1 moment identity, mixed-area and Wirtinger bounds, separation from
+    directional widths, harmonic Fisher identity, global L^p bounds on (-infty, 2], sharp local L^p
+    phase transition at p = 7, subcritical global L^p symmetry breaking for all p >= 13/2, and
+    sharp antipodal trough-curvature obstruction refuting explicit smooth 1/2-periodic decoys.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini"
+      framework: "Google DeepMind multi-agent proving harness"
+      tool_setup: >-
+        Gemini multi-agent system performing mathematical proof discovery, Lean 4 formalization,
+        independent kernel and comparator verification, and companion AMS LaTeX paper authoring.
+      cost:
+        spend_usd: "not tracked"
+        hardware: "cloud compute"
+      prompting_notes: >-
+        Problem sourced from MathOverflow question 291143 ("Rolling/width functions:
+        Characterization?") by Joseph O'Rourke, with comments by Gerhard Paseman and Deane Yang;
+        formalized from first principles on top of Mathlib without sorry, native_decide, heartbeat
+        overrides, or custom axioms, and audited independently.
+  notes: >-
+    Human author directed problem selection, prior-art verification, and submission review; Gemini
+    agents developed the proofs and Lean 4 formalization in Mathoverflow291143.lean and prepared
+    paper/mathoverflow_291143.tex.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Shubham Milind Phal"
+  notes: >-
+    Independently verified on Lean v4.35.0-rc2 with warningAsError, full Mathlib standard linter
+    set, leanchecker external kernel replay, and official comparator check against standalone
+    Challenge.lean; all 25 exported theorems in Mathoverflow291143 (matching all 25 theorems in
+    Challenge.lean and comparator.json) use no axioms beyond propext, Classical.choice, and
+    Quot.sound.
+
+fidelity:
+  divergences: >-
+    All 33 public definitions and abbreviations and all 25 public theorems in
+    Mathoverflow291143.lean match the statements in paper/mathoverflow_291143.pdf and
+    Challenge.lean without modification. Planar points live in Plane = EuclideanSpace Real (Fin 2),
+    perimeter and signedArcLength are defined via Mathlib's total metric variation eVariationOn of
+    a 2*pi-periodic support curve, smooth regularity ContDiff Real k uses natural and top (C^infty)
+    orders, two-dimensional area planarArea K is (MeasureTheory.volume K).toReal, and Euclidean
+    congruence AreEuclideanCongruent uses a full isometric equivalence of Plane.
+
+alignment:
+  definitions:
+    - source: "Section 2.1 (Euclidean plane R^2)"
+      lean: "Mathoverflow291143.Plane"
+      module: "Mathoverflow291143"
+      note: "Abbreviation EuclideanSpace Real (Fin 2)."
+    - source: "Section 2.1 (Cartesian point (x, y) in Plane)"
+      lean: "Mathoverflow291143.planePoint"
+      module: "Mathoverflow291143"
+      note: "Point WithLp.toLp 2 ![x, y] with coordinates (x, y)."
+    - source: "Section 2.1 (Outward unit normal u(theta))"
+      lean: "Mathoverflow291143.unitNormal"
+      module: "Mathoverflow291143"
+      note: "Unit direction planePoint (cos theta) (sin theta) at angle theta."
+    - source: "Section 2.1 (Counterclockwise unit tangent u^perp(theta))"
+      lean: "Mathoverflow291143.unitTangent"
+      module: "Mathoverflow291143"
+      note: "Orthogonal unit direction planePoint (-sin theta) (cos theta) at angle theta."
+    - source: "Section 2.1 (Counterclockwise planar rotation R_phi)"
+      lean: "Mathoverflow291143.rotatePlane"
+      module: "Mathoverflow291143"
+      note: "Euclidean rotation of Plane by angle phi."
+    - source: "Section 2.1 (Compact strictly convex planar body)"
+      lean: "Mathoverflow291143.IsStrictlyConvexBody"
+      module: "Mathoverflow291143"
+      note: "Compact convex subset of Plane with nonempty interior and StrictConvex Real K."
+    - source: "Section 2.1 (Directional support function h_K)"
+      lean: "Mathoverflow291143.supportFun"
+      module: "Mathoverflow291143"
+      note: "Supremum sSup of <p, unitNormal theta> over p in K."
+    - source: "Section 2.1 (Directional width w_K)"
+      lean: "Mathoverflow291143.widthFun"
+      module: "Mathoverflow291143"
+      note: "Parallel support distance supportFun K theta + supportFun K (theta + pi)."
+    - source: "Section 2.1 (Support curve gamma of K)"
+      lean: "Mathoverflow291143.IsSupportCurve"
+      module: "Mathoverflow291143"
+      note: "Selector gamma : Real -> Plane in K achieving <gamma theta, unitNormal theta> = supportFun K theta."
+    - source: "Section 2.2 (Smooth C^1 boundary regularity)"
+      lean: "Mathoverflow291143.IsSmoothBoundary"
+      module: "Mathoverflow291143"
+      note: "Uniqueness of outward supporting unit normal angle modulo 2*pi at every frontier point."
+    - source: "Section 2.1 (Signed cumulative arc length s_{gamma, theta_0})"
+      lean: "Mathoverflow291143.signedArcLength"
+      module: "Mathoverflow291143"
+      note: "Signed metric total variation eVariationOn gamma between base angle theta_0 and theta."
+    - source: "Section 2.1 (Unit-perimeter condition)"
+      lean: "Mathoverflow291143.HasUnitPerimeter"
+      module: "Mathoverflow291143"
+      note: "Existence of a support curve gamma of K with eVariationOn gamma [0, 2*pi] = 1."
+    - source: "Section 6.2 (Two-dimensional Lebesgue area)"
+      lean: "Mathoverflow291143.planarArea"
+      module: "Mathoverflow291143"
+      note: "Real-valued planar Lebesgue measure (MeasureTheory.volume K).toReal."
+    - source: "Section 6.2 (Central symmetrization (1/2)*(K - K))"
+      lean: "Mathoverflow291143.centralSymmetrization"
+      module: "Mathoverflow291143"
+      note: "Normalized difference body image of K x K under (q_1, q_2) |-> (1/2)*(q_1 - q_2)."
+    - source: "Section 4.3 (Central symmetry of K)"
+      lean: "Mathoverflow291143.IsCentrallySymmetric"
+      module: "Mathoverflow291143"
+      note: "Existence of a center c in Plane with p in K iff 2*c - p in K."
+    - source: "Section 5.1 (Full planar Euclidean congruence)"
+      lean: "Mathoverflow291143.AreEuclideanCongruent"
+      module: "Mathoverflow291143"
+      note: "Existence of an isometric equivalence e of Plane with e '' K_1 = K_2."
+    - source: "Section 3.1 (Convex body cut out by supporting half-planes)"
+      lean: "Mathoverflow291143.bodyFromSupport"
+      module: "Mathoverflow291143"
+      note: "Intersection {p in Plane | forall theta, <p, unitNormal theta> <= h theta}."
+    - source: "Section 2.2 (Rolling-width function of K)"
+      lean: "Mathoverflow291143.IsRollingWidthOf"
+      module: "Mathoverflow291143"
+      note: "Relation f(signedArcLength gamma theta_0 theta) = widthFun K theta for smooth strictly convex unit-perimeter K."
+    - source: "Section 2.2 (Realizable smooth rolling-width function)"
+      lean: "Mathoverflow291143.IsRollingWidthFunction"
+      module: "Mathoverflow291143"
+      note: "Existence of K with IsRollingWidthOf K f."
+    - source: "Section 3.2 (Set-valued corner rolling-width profile F)"
+      lean: "Mathoverflow291143.IsCornerRollingProfileOf"
+      module: "Mathoverflow291143"
+      note: "Fiber F x = {widthFun K theta | signedArcLength gamma theta_0 theta = x} for cornered strictly convex unit-perimeter K."
+    - source: "Section 3.2 (Single-valued rolling width on a cornered body)"
+      lean: "Mathoverflow291143.IsSingleValuedRollingWidthOf"
+      module: "Mathoverflow291143"
+      note: "Single-valued factorization f(signedArcLength gamma theta_0 theta) = widthFun K theta on cornered K."
+    - source: "Section 3.1 (Cauchy-sine width integral)"
+      lean: "Mathoverflow291143.cauchySineWidth"
+      module: "Mathoverflow291143"
+      note: "Integral (1/2) * integral_0^1 |sin(Theta y - theta)| dy associated to an angle profile Theta."
+    - source: "Section 3.1 (Continuous admissible angle profile Theta)"
+      lean: "Mathoverflow291143.IsAdmissibleAngleProfile"
+      module: "Mathoverflow291143"
+      note: "Continuous strictly increasing Theta with Theta(x + 1) = Theta x + 2*pi and zero cos/sin integrals on [0, 1]."
+    - source: "Section 3.2 (Possibly discontinuous corner angle profile Theta)"
+      lean: "Mathoverflow291143.IsCornerAngleProfile"
+      module: "Mathoverflow291143"
+      note: "Strictly increasing Theta with Theta(x + 1) = Theta x + 2*pi and zero cos/sin integrals on [0, 1]."
+    - source: "Section 3.2 (Left limit Theta^-(x) of an angle profile)"
+      lean: "Mathoverflow291143.leftAngle"
+      module: "Mathoverflow291143"
+      note: "Supremum sSup (Theta '' Iio x) of values strictly left of x."
+    - source: "Section 3.2 (Right limit Theta^+(x) of an angle profile)"
+      lean: "Mathoverflow291143.rightAngle"
+      module: "Mathoverflow291143"
+      note: "Infimum sInf (Theta '' Ioi x) of values strictly right of x."
+    - source: "Section 4.1 (C^2_+ strictly convex unit-perimeter body)"
+      lean: "Mathoverflow291143.IsC2PlusBody"
+      module: "Mathoverflow291143"
+      note: "Strictly convex unit-perimeter body with C^2 support function and h_K + h_K'' > 0 everywhere."
+    - source: "Section 4.1 (C^2_+ rolling-width function)"
+      lean: "Mathoverflow291143.IsC2PlusRollingWidth"
+      module: "Mathoverflow291143"
+      note: "Rolling-width function realized by some C^2_+ body K."
+    - source: "Section 4.1 (Lifted orientation-preserving C^1 circle involution tau)"
+      lean: "Mathoverflow291143.IsCircleInvolution"
+      module: "Mathoverflow291143"
+      note: "C^1 map with x < tau x < x + 1, tau(tau x) = x + 1, and tau' > 0 everywhere."
+    - source: "Section 4.1 (Intrinsic curvature-involution ODE system)"
+      lean: "Mathoverflow291143.SatisfiesCurvatureInvolutionSystem"
+      module: "Mathoverflow291143"
+      note: "Arc-length differential system on (f, kappa, tau) with f o tau = f, tau' = kappa/(kappa o tau), (f'/kappa)' + f*kappa = 1 + tau', and closure."
+    - source: "Section 4.2 (Open cone of isowidth curvature perturbations psi)"
+      lean: "Mathoverflow291143.IsIsowidthPerturbation"
+      module: "Mathoverflow291143"
+      note: "Continuous pi-antiperiodic psi orthogonal to cos and sin on [0, pi] with |psi| < (1/2)*(w + w'')."
+    - source: "Section 5.1 (Equivalence of rolling profiles up to shift and reflection)"
+      lean: "Mathoverflow291143.SameRollingProfile"
+      module: "Mathoverflow291143"
+      note: "Existence of x_0 with f_2(x) = f_1(x + x_0) for all x or f_2(x) = f_1(-x + x_0) for all x."
+    - source: "Section 5.1 (Piecewise strictly monotone 1-periodic profile)"
+      lean: "Mathoverflow291143.IsPiecewiseStrictlyMonotonePeriodic"
+      module: "Mathoverflow291143"
+      note: "1-periodic f with a finite partition of one period into closed intervals of strict monotonicity."
+  statements:
+    - source: "Theorem 2.1 (Kinematic rolling height equals directional width)"
+      lean: "Mathoverflow291143.rolling_height_eq_widthFun"
+      module: "Mathoverflow291143"
+      status: "proved"
+      note: "Rolling placement contacts y = 0 from above iff p_0 supports K at theta, with upper height widthFun K theta."
+    - source: "Theorem 2.2 (Support-curve uniqueness and rectified arc length)"
+      lean: "Mathoverflow291143.strictlyConvexBody_supportCurve_unique"
+      module: "Mathoverflow291143"
+      status: "proved"
+      note: "Existence, uniqueness, continuity, finite positive perimeter, and exact variation identities for support curves."
+    - source: "Theorem 2.3 (Smooth boundary characterization)"
+      lean: "Mathoverflow291143.smoothBoundary_iff_strictMono_arcLength"
+      module: "Mathoverflow291143"
+      status: "proved"
+      note: "IsSmoothBoundary K holds iff signedArcLength gamma theta_0 is strictly increasing on Real."
+    - source: "Theorem 2.4 (Euclidean circle calibration)"
+      lean: "Mathoverflow291143.rollingWidth_euclideanCircle"
+      module: "Mathoverflow291143"
+      status: "proved"
+      note: "Closed disk of radius 1/(2*pi) is a C^2_+ body whose unique rolling-width function is identically 1/pi."
+    - source: "Theorem 3.1 (Universal Cauchy-sine integral characterization)"
+      lean: "Mathoverflow291143.isRollingWidthFunction_iff_cauchySine"
+      module: "Mathoverflow291143"
+      status: "proved"
+      note: "IsRollingWidthFunction f holds iff f(x) = cauchySineWidth Theta (Theta x) for some IsAdmissibleAngleProfile Theta."
+    - source: "Theorem 3.2 (Cornered strictly convex body extension)"
+      lean: "Mathoverflow291143.corner_strictlyConvexBody_iff_angleProfile"
+      module: "Mathoverflow291143"
+      status: "proved"
+      note: "Set-valued and single-valued Cauchy-sine characterization across all strictly convex unit-perimeter bodies."
+    - source: "Theorem 3.3 (Reuleaux triangle versus circular lens dichotomy)"
+      lean: "Mathoverflow291143.corner_reuleauxTriangle_and_lens_dichotomy"
+      module: "Mathoverflow291143"
+      status: "proved"
+      note: "Unit-perimeter Reuleaux triangle has constant single-valued rolling width 1/pi while the circular lens jumps at corners."
+    - source: "Theorem 4.1 (Intrinsic C^2_+ curvature-involution characterization)"
+      lean: "Mathoverflow291143.isC2PlusRollingWidth_iff_curvatureInvolution"
+      module: "Mathoverflow291143"
+      status: "proved"
+      note: "Three-way equivalence between IsC2PlusRollingWidth f, SatisfiesCurvatureInvolutionSystem f kappa tau, and C^2_+ support functions."
+    - source: "Theorem 4.2 (Isowidth fiber open-cone bijection)"
+      lean: "Mathoverflow291143.isowidth_fiber_cone_bijection"
+      module: "Mathoverflow291143"
+      status: "proved"
+      note: "Bijection between translation classes of C^2_+ bodies of width w and IsIsowidthPerturbation w psi."
+    - source: "Theorem 4.3 (Regularity transfer, local converse, and sharpness)"
+      lean: "Mathoverflow291143.rollingWidth_regularity_transfer"
+      module: "Mathoverflow291143"
+      status: "proved"
+      note: "C^{k+2} to C^{k+1} and C^infty transfer, symmetric local converse where f'(x_0) != 0, and C^2_+ \\ C^3 sharpness."
+    - source: "Theorem 4.4 (Central symmetry and antipodal chord differential system)"
+      lean: "Mathoverflow291143.centrallySymmetric_iff_halfShift_and_chordLaw"
+      module: "Mathoverflow291143"
+      status: "proved"
+      note: "IsCentrallySymmetric K iff tau(x) = x + 1/2 (implying 1/2-periodicity), plus the squared antipodal chord ODE."
+    - source: "Theorem 4.5 (Asymmetric third harmonic breaking half-periodicity)"
+      lean: "Mathoverflow291143.asymmetric_harmonic_breaks_halfPeriod"
+      module: "Mathoverflow291143"
+      status: "proved"
+      note: "Third-harmonic C^2_+ family shifts strict troughs to 1/4 + 8b/3 and 3/4 - 8b/3, breaking 1/2-periodicity."
+    - source: "Theorem 5.2 (Centrally symmetric congruence rigidity)"
+      lean: "Mathoverflow291143.centrallySymmetric_rollingWidth_congruent_iff"
+      module: "Mathoverflow291143"
+      status: "proved"
+      note: "Two centrally symmetric C^2_+ bodies obey AreEuclideanCongruent iff their rolling widths obey SameRollingProfile."
+    - source: "Theorem 5.3 (General piecewise strictly monotone congruence rigidity)"
+      lean: "Mathoverflow291143.piecewiseStrictlyMonotone_rollingWidth_congruent_iff"
+      module: "Mathoverflow291143"
+      status: "proved"
+      note: "Any C^2_+ body with IsPiecewiseStrictlyMonotonePeriodic rolling width is rigid among all C^2_+ bodies."
+    - source: "Theorem 5.4 (Flat-arc non-rigidity continuum)"
+      lean: "Mathoverflow291143.flatArc_rollingWidth_nonrigidity"
+      module: "Mathoverflow291143"
+      status: "proved"
+      note: "Every C^2_+ rolling width with a non-degenerate flat arc admits a continuum of pairwise non-congruent C^2_+ realizations."
+    - source: "Theorem 6.1 (Sharp range, multiplicity, and needle sharpness)"
+      lean: "Mathoverflow291143.rollingWidth_range_and_multiplicity"
+      module: "Mathoverflow291143"
+      status: "proved"
+      note: "Bounds 0 < min f <= 1/pi <= max f < 1/2, twofold/fourfold multiplicity, and simultaneous C^infty needle sharpness."
+    - source: "Theorem 6.2 (Universal C^1 moment identity)"
+      lean: "Mathoverflow291143.rollingWidth_universal_moment_identity"
+      module: "Mathoverflow291143"
+      status: "proved"
+      note: "Integral identity integral_0^1 Phi(f) = (1/2) * integral_0^{2*pi} (Phi(w)*w - Phi'(w)*(w')^2) for C^1 Phi."
+    - source: "Theorem 6.3 (Mixed-area identity, Wirtinger deficit, and sharp mean bound)"
+      lean: "Mathoverflow291143.rollingWidth_mean_area_inequality"
+      module: "Mathoverflow291143"
+      status: "proved"
+      note: "Identity integral_0^1 f = 4*planarArea(centralSymmetrization K) >= 4*planarArea K, Wirtinger deficit, and bound <= 1/pi."
+    - source: "Theorem 6.4 (Directional width vs rolling width separation)"
+      lean: "Mathoverflow291143.directionalWidth_not_rollingWidth"
+      module: "Mathoverflow291143"
+      status: "proved"
+      note: "x |-> widthFun K (2*pi*x) is a rolling-width function iff widthFun K is identically 1/pi."
+    - source: "Theorem 6.5 (Harmonic Fisher identity, logarithmic mean, and sharp L^p bounds)"
+      lean: "Mathoverflow291143.rollingWidth_harmonic_log_and_Lp_bounds"
+      module: "Mathoverflow291143"
+      status: "proved"
+      note: "Harmonic Fisher formula >= pi, log mean <= -log pi, p < 0 lower bound, and sharp 0 < p <= 2 bound <= pi^(-p)."
+    - source: "Theorem 6.6 (Sharp local L^p phase transition at p = 7)"
+      lean: "Mathoverflow291143.rollingWidth_Lp_local_threshold_seven"
+      module: "Mathoverflow291143"
+      status: "proved"
+      note: "Quadratic C^0-width stability around 1/pi for 0 < p < 7 and second-harmonic instability for every p > 7."
+    - source: "Theorem 6.7 (Subcritical global L^p symmetry breaking for p >= 13/2)"
+      lean: "Mathoverflow291143.rollingWidth_Lp_subcritical_symmetry_breaking"
+      module: "Mathoverflow291143"
+      status: "proved"
+      note: "Explicit centrally symmetric C^infty body achieving integral_0^1 f^p > pi^(-p) simultaneously for all p >= 13/2."
+    - source: "Theorem 7.1 (Sharp antipodal trough-curvature obstruction)"
+      lean: "Mathoverflow291143.rollingWidth_antipodal_trough_inequality"
+      module: "Mathoverflow291143"
+      status: "proved"
+      note: "Inequality (f(x_0)*f''(x_0))^(-1/2) + (f(x_1)*f''(x_1))^(-1/2) >= 2 at antipodal troughs, sharpness, and peak freedom."
+    - source: "Theorem 7.2 (Refutation of an explicit smooth 1/2-periodic decoy)"
+      lean: "Mathoverflow291143.smooth_decoy_not_rollingWidth"
+      module: "Mathoverflow291143"
+      status: "proved"
+      note: "f_dec(x) = 3/10 - (3/100)*cos(4*pi*x) obeys range, mean, L^2, and harmonic bounds yet is not a rolling width."
+    - source: "Theorem 8.1 (Combined rolling-width characterization summary)"
+      lean: "Mathoverflow291143.rolling_width_characterization_summary"
+      module: "Mathoverflow291143"
+      status: "proved"
+      note: "Eight-part conjunction synthesizing characterizations, rigidity, non-rigidity, inequalities, L^p breaking, and decoy exclusion."

@@ -1,0 +1,1177 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{enumitem}
+\usepackage[hidelinks,bookmarks=false,hypertexnames=false]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\leandecl}[2]{\texttt{#1} (\texttt{Math\allowbreak over\allowbreak flow\allowbreak 291143.\allowbreak lean\allowbreak\#\allowbreak L#2})}
+
+\title[Rolling-Width Functions of Planar Convex Bodies]{Characterization, Rigidity, and Functional Inequalities for Rolling-Width Functions of Planar Convex Bodies}
+
+\author{Shubham Milind Phal}
+\author{Gemini (Google DeepMind)}
+
+\subjclass[2020]{Primary 52A10, 52A40, 53A04; Secondary 52A38.}
+\keywords{Rolling-width function, planar convex body, support function, Cauchy--sine integral operator, curvature--involution system, isowidth fiber, congruence rigidity, constant width, moment inequalities, antipodal trough curvature}
+
+\begin{document}
+
+\begin{abstract}
+Let $K \subset \mathbb{R}^2$ be a compact strictly convex body of unit perimeter rolling without slipping along a horizontal line, and let $f(x)$ denote the height of its horizontal upper support line after rolled arc length $x$. We obtain two intrinsic necessary and sufficient characterizations of rolling-width functions. First, across all smooth strictly convex bodies of unit perimeter, $f : \mathbb{R} \to \mathbb{R}$ is a rolling-width function if and only if $f(x) = \frac{1}{2}\int_0^1 |\sin(\Theta(y) - \Theta(x))|\,dy$ for a continuous strictly increasing angle profile $\Theta : \mathbb{R} \to \mathbb{R}$ satisfying $\Theta(x + 1) = \Theta(x) + 2\pi$ and $\int_0^1 \cos\Theta(x)\,dx = \int_0^1 \sin\Theta(x)\,dx = 0$; dropping continuity of $\Theta$ extends the representation to cornered strictly convex bodies with set-valued corner transitions and jump bound strictly below $\pi$. Second, across $C^2_+$ bodies, $f$ is a rolling-width function if and only if there exist a positive continuous $1$-periodic curvature $\kappa$ with $\int_0^1 \kappa = 2\pi$ and $\int_0^1 \cos(\int_0^x \kappa) = \int_0^1 \sin(\int_0^x \kappa) = 0$ and an orientation-preserving $C^1$ circle involution $\tau$ on $\mathbb{R}/\mathbb{Z}$ such that $f \circ \tau = f$, $\kappa = (\kappa \circ \tau)\,\tau'$, and $(f'/\kappa)' + f\kappa = 1 + \tau'$, with each directional-width fiber parameterized by an explicit open cone of $\pi$-antiperiodic perturbations orthogonal to $\cos\theta$ and $\sin\theta$. We prove that $f$ determines a $C^2_+$ body up to Euclidean congruence when both bodies are centrally symmetric or whenever $f$ is piecewise strictly monotone, whereas any non-degenerate flat arc of $f$ admits a one-parameter continuum of pairwise non-congruent $C^2_+$ realizations. Globally, we establish sharp range $(0, 1/2)$ and fourfold multiplicity bounds, the mixed-area identity $\int_0^1 f = 4\,\mathrm{Area}(\frac{1}{2}(K - K)) \le 1/\pi$ with strict Wirtinger $L^2$ deficit, the harmonic Fisher identity $\int_0^1 f^{-1} = \pi + \frac{1}{2}\int_0^{2\pi}(w'/w)^2$, global maximization of $\int_0^1 f^p$ by constant-width curves for all $0 < p \le 2$, the sharp local stability threshold $p = 7$ at the circle, global subcritical symmetry breaking for all $p \ge 13/2 < 7$, and the sharp antipodal trough-curvature obstruction $(f(x_0)f''(x_0))^{-1/2} + (f(x_1)f''(x_1))^{-1/2} \ge 2$, which excludes explicit smooth $1/2$-periodic decoys obeying the range, mean, $L^2$, and harmonic bounds.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The rolling-width problem and background}
+
+On January 20, 2018 (last edited January 22, 2018), Joseph O'Rourke posed MathOverflow question 291143 \cite{ref14}: place a compact planar convex body $K \subset \mathbb{R}^2$ of unit perimeter on a horizontal support line, roll $K$ along that line without slipping through arc length $x$, and record the height $f(x)$ of the parallel upper horizontal support line above the ground line. In this normalization, $f$ is continuous and $1$-periodic; the Euclidean circle of radius $1/(2\pi)$ and every unit-perimeter curve of constant width such as the Reuleaux triangle produce the constant function $f(x) = 1/\pi$, while a non-circular ellipse yields a smooth two-peaked oscillation of period $1/2$, and in the degenerate limit of a flat segment of length $1/2$ the upper height tends toward $1/2$ at vertical instants and toward $0$ along the flat sides. The question in \cite{ref14} asks which real-valued functions $f$ arise as rolling-width functions of unit-perimeter planar convex bodies (initially assuming a smooth boundary so that $f$ is single-valued), and how smoothness and symmetry of $K$ interact with $f$.
+
+Four comments on \cite{ref14} clarified the geometric subtleties of the problem. On January 20, 2018, Gerhard Paseman drew attention to the regularity relationship between $\partial K$ and $f$ and to polygonal or linkage approximations. On January 22, 2018, Gerhard Paseman observed that an initially stated claim that $f$ consists of two congruent halves fails for general asymmetric bodies because the arc-length rates of normal rotation at opposite parallel support points need not coincide, an observation acknowledged by Joseph O'Rourke on January 22, 2018 when revising the problem statement. On January 23, 2018, Deane Yang noted that if $h$ denotes the support function of $K$ and $u(p)$ denotes the outward unit normal at a boundary point $p$ expressed as the integral of curvature with respect to arc length $x(p)$, then $f(x(p)) = h(u(p)) + h(-u(p))$.
+
+The directional width $w_K(\theta) = h_K(\theta) + h_K(\theta + \pi)$ as a function of normal angle $\theta \in \mathbb{R}/2\pi\mathbb{Z}$ is classical: Cauchy's projection formula \cite{ref04} and Barbier's theorem \cite{ref01} yield $\int_0^{2\pi} w_K(\theta)\,d\theta = 2\,\mathrm{Per}(K) = 2$, Minkowski's support-function calculus and mixed-area theory \cite{ref13}, Bonnesen and Fenchel \cite{ref03}, Gardner \cite{ref06}, and Schneider \cite{ref15} characterize valid support functions and radii of curvature $\rho_K = h_K + h_K''$, Blaschke \cite{ref02} establishes extremal area properties of constant-width bodies, Mellish \cite{ref12}, Hammer \cite{ref09}, Fillmore \cite{ref05}, and Martini, Montejano, and Oliveros \cite{ref11} develop harmonic and antipodal decompositions of curves of constant and prescribed width, Groemer \cite{ref07} provides the Fourier-analytic framework for Wirtinger stability estimates in convex geometry, Kallay \cite{ref10} studies reconstruction of planar convex bodies from boundary curvature as a function of arc length, and Hall and Wagon \cite{ref08} analyze kinematics of planar curves rolling along roads.
+
+What makes the rolling-width map $K \mapsto f$ analytically nontrivial is the nonlinear self-coupling $f(x) = w_K(\Theta(x))$ between the even-harmonic width $w_K(\theta) = h_K(\theta) + h_K(\theta + \pi)$ and the intrinsic arc-length reparameterization $x = S(\theta) = \int_0^\theta \rho_K(t)\,dt$, whose derivative $\rho_K(\theta) = \frac{1}{2}(w_K(\theta) + w_K''(\theta)) + \psi(\theta)$ depends at once on the second angular derivative $w_K''$ and on the $\pi$-antiperiodic (odd-harmonic) component $\psi$ of the radius of curvature. Three distinct phenomena emerge from this coupling:
+
+\begin{enumerate}[leftmargin=2em]
+
+\item \textbf{Universal integral elimination of $h_K$.} By integrating the unit tangent along $\partial K$ against the unit normal at $\Theta(x)$, the support function disappears altogether and $f(x)$ reduces to a single nonlinear self-convolution $\frac{1}{2}\int_0^1 |\sin(\Theta(y) - \Theta(x))|\,dy$ whose sole free datum is the angle profile $\Theta$, with automatic closure $\int_0^1 e^{i\Theta(y)}\,dy = 0$ characterized precisely by positivity of the resulting width and boundedness of jumps below $\pi$.
+
+\item \textbf{Sharp congruence rigidity dichotomy.} Although every prescribed width $w_K$ admits an infinite-dimensional open cone of non-congruent isowidth bodies parameterized by $\psi$, modifying $\psi$ warps the rolling clock $S(\theta)$ via $S'(\theta) = \rho_K(\theta)$. Whenever $f$ has no flat intervals (for instance when $f$ is piecewise strictly monotone), this clock-warping detects $\psi$ completely and determines $K$ up to Euclidean congruence; conversely, the moment $f$ is constant on a single open interval $(a, b)$, localized $\pi$-antiperiodic perturbations supported on the corresponding angular arc leave $f$ pointwise unchanged while producing uncountably many pairwise non-congruent $C^2_+$ bodies.
+
+\item \textbf{Nonlinear moment weighting and a subcritical $L^p$ phase transition.} Under the rolling measure $dx = \rho_K(\theta)\,d\theta$, thin flat sides carry large radius of curvature $\rho_K$ and are therefore oversampled relative to uniform angular measure, while sharp caps carry small $\rho_K$ and are undersampled. As a consequence, $\int_0^1 f(x)\,dx = 4\,\mathrm{Area}(\frac{1}{2}(K - K)) \le 1/\pi$ separates rolling widths strictly from directional widths $w_K(2\pi x)$ for every body of non-constant width. For higher power means $M_p(f) = \int_0^1 f(x)^p\,dx$, constant-width curves remain the unique global maximizers on $(0, 2]$, the Euclidean circle remains a strict local $C^0$-width maximizer for every $p \in (0, 7)$ and loses local stability via the second harmonic at $p = 7$, yet global maximization already breaks strictly below $p = 7$: an explicit centrally symmetric $C^\infty$ body achieves $M_p(f) > \pi^{-p}$ for every $p \ge 13/2$, trapping the global critical exponent in $[2, 13/2)$.
+
+\end{enumerate}
+
+\subsection{Summary of main results}
+
+Throughout the paper we identify $\mathbb{R}^2$ with the Euclidean plane equipped with its standard inner product $\langle \cdot, \cdot \rangle$, norm $\| \cdot \|$, and counterclockwise frame
+
+\begin{equation}
+\begin{aligned}
+&u(\theta) = (\cos\theta, \sin\theta), \qquad u^\perp(\theta) = (-\sin\theta, \cos\theta),\\
+&R_\varphi(p_0, p_1) = (p_0\cos\varphi - p_1\sin\varphi, p_0\sin\varphi + p_1\cos\varphi).
+\end{aligned} \tag{1}
+\end{equation}
+
+A compact strictly convex body $K \subset \mathbb{R}^2$ is a compact convex set with nonempty interior and strictly convex boundary (every open segment between distinct points of $K$ lies in $\mathrm{int}(K)$). Its support function and directional width are
+
+\begin{equation}
+h_K(\theta) = \sup_{p \in K} \langle p, u(\theta) \rangle, \qquad w_K(\theta) = h_K(\theta) + h_K(\theta + \pi). \tag{2}
+\end{equation}
+
+The results established and formally verified in Sections 2--8 divide into seven parts:
+
+\begin{itemize}[leftmargin=2em]
+
+\item \textbf{Kinematic foundations (Section~2, Theorems 2.1--2.4).} Theorem~2.1 identifies the upper horizontal height of the rolling placement of $K$ at contact angle $\theta$ and rolled coordinate $x$ with $w_K(\theta)$. Theorem~2.2 proves existence, uniqueness, continuity, $2\pi$-periodicity, frontier surjectivity, and positive finite total variation of the support curve $\gamma_K : \mathbb{R} \to \partial K$, together with continuity, monotonicity, and unit-perimeter shift $s_{\theta_0}(\theta + 2\pi) = s_{\theta_0}(\theta) + 1$ of signed arc length $s_{\theta_0}$. Theorem~2.3 proves that $K$ has a smooth boundary (unique outward unit normal at every point of $\partial K$) if and only if $s_{\theta_0}$ is strictly increasing. Theorem~2.4 calibrates every Euclidean disk of radius $1/(2\pi)$ as a centrally symmetric $C^2_+$ body with constant rolling width $1/\pi$.
+
+\item \textbf{Universal Cauchy-sine characterization and cornered extension (Section~3, Theorems 3.1--3.3).} Defining the Cauchy-sine width functional $\mathcal{W}_\Theta(\theta) = \frac{1}{2}\int_0^1 |\sin(\Theta(y) - \theta)|\,dy$, Theorem~3.1 establishes that $f$ is a rolling-width function of a smooth strictly convex unit-perimeter body if and only if $f(x) = \mathcal{W}_\Theta(\Theta(x))$ for an admissible (continuous, strictly increasing, $(1, 2\pi)$-quasiperiodic) profile $\Theta$. Theorem~3.2 extends this equivalence to all (possibly cornered) strictly convex unit-perimeter bodies in terms of monotone $(1, 2\pi)$-quasiperiodic profiles $\Theta$ satisfying $\Theta(x^+) - \Theta(x^-) < \pi$ and set-valued corner fans $F(x) = \mathcal{W}_\Theta([\Theta(x^-), \Theta(x^+)])$, characterizing when $F$ collapses to a single-valued function. Theorem~3.3 contrasts the unit-perimeter Reuleaux triangle (three corners, yet single-valued constant rolling width $1/\pi$) with the symmetric $\pi/3$ circular lens (two corners, no single-valued rolling width, corner fan spanning $[9/(8\pi), 3\sqrt{3}/(4\pi)]$).
+
+\item \textbf{$C^2_+$ curvature-involution ODE system, isowidth cone, regularity, and symmetry breaking (Section~4, Theorems 4.1--4.5).} Theorem~4.1 proves that $f$ is the rolling-width function of a $C^2_+$ body if and only if $(f, \kappa, \tau)$ solves the intrinsic curvature-involution system $(f'/\kappa)' + f\kappa = 1 + \tau'$, $\kappa = (\kappa \circ \tau)\,\tau'$, $f \circ \tau = f$, $\int_0^1 \kappa = 2\pi$, and equivalently $f(\int_0^\theta (h + h'')) = h(\theta) + h(\theta + \pi)$ for a $2\pi$-periodic $C^2$ function $h$ with $h + h'' > 0$ and $\int_0^{2\pi}(h + h'') = 1$. Theorem~4.2 parameterizes all $C^2_+$ bodies of given width $w$ up to translation by the open cone of continuous $\pi$-antiperiodic functions $\psi$ with $\int_0^{2\pi}\psi\cos = \int_0^{2\pi}\psi\sin = 0$ and $|\psi| < \frac{1}{2}(w + w'')$. Theorem~4.3 addresses the first comment of Gerhard Paseman via $C^{k+2} \to C^{k+1}$ and $C^\infty \to C^\infty$ transfer, local $C^{k+2} \to C^{k+1}$ curvature recovery where $f'(x_0) \ne 0$ for $\tau(x) = x + 1/2$, and a $C^2_+ \setminus C^3$ constant-width counterexample where $f' \equiv 0$. Theorem~4.4 characterizes central symmetry by $\tau(x) = x + 1/2$ and derives the antipodal chord-length equation $U' = 4f'/\kappa$, $(U')^2 = 16(U - f^2)$ for $U(x) = \|\gamma(\Theta(x + 1/2)) - \gamma(\Theta(x))\|^2$. Theorem~4.5 quantitatively realizes the second comment of Gerhard Paseman via $h_{a,b}(\theta) = \frac{1}{2\pi} + a\cos 2\theta + b\cos 3\theta$, whose strict troughs fall at $x_1 = \frac{1}{4} + \frac{8}{3}b$ and $x_3 = \frac{3}{4} - \frac{8}{3}b$ while peaks sit at $0$ and $1/2$, breaking $1/2$-periodicity for every $b \ne 0$.
+
+\item \textbf{Congruence rigidity versus flat-arc non-uniqueness (Section~5, Theorems 5.2--5.4).} Two $1$-periodic functions $f_1, f_2$ represent the same unoriented rolling profile when $f_2(x) = f_1(x + c)$ or $f_2(x) = f_1(-x + c)$ for some $c \in \mathbb{R}$. Theorems 5.2 and 5.3 prove that for $C^2_+$ bodies this holds if and only if $K_1$ and $K_2$ are Euclidean congruent whenever both $K_1, K_2$ are centrally symmetric (even with flat arcs) or whenever $f_1$ is piecewise strictly monotone (with no symmetry assumption on either body). Theorem~5.4 proves the exact converse phenomenon: every $C^2_+$ body whose rolling width is constant on any non-empty open interval $(a, b)$ embeds into a one-parameter family $\{K_t\}_{t \in [0, \delta)}$ of pairwise non-congruent $C^2_+$ bodies sharing the identical rolling width $f_0$, and constructs an explicit non-constant $f_0$ with this property.
+
+\item \textbf{Sharp global inequalities and the $L^p$ phase diagram (Section~6, Theorems 6.1--6.7).} Theorem~6.1 proves $0 < \min f \le 1/\pi \le \max f < 1/2$ with constant-width rigidity, twofold multiplicity on $[\min f, \max f]$, fourfold multiplicity on $(\min f, \max f)$, and simultaneous $C^\infty$ needle sharpness ($\min f < \varepsilon$, $\max f > 1/2 - \varepsilon$, $\int_0^1 f < \varepsilon$). Theorem~6.2 derives the universal moment identity $\int_0^1 \Phi(f) = \frac{1}{2}\int_0^{2\pi}(\Phi(w)w - \Phi'(w)(w')^2)$ for every $\Phi \in C^1(\mathbb{R})$. Theorem~6.3 establishes $\int_0^1 f = 4\,\mathrm{Area}(\frac{1}{2}(K - K)) \ge 4\,\mathrm{Area}(K)$ with equality precisely for centrally symmetric $K$, the Wirtinger deficit $\int_0^1 f \le \frac{1}{\pi} - \frac{3}{2}\int_0^{2\pi}(w - \frac{1}{\pi})^2$, and the general bound $\int_0^1 f \le 1/\pi$ with equality characterization $f \equiv 1/\pi$ across all smooth strictly convex bodies. Theorem~6.4 deduces that $x \mapsto w_K(2\pi x)$ is a rolling-width function if and only if $K$ has constant width $1/\pi$. Theorem~6.5 establishes the harmonic Fisher identity $\int_0^1 f^{-1} = \pi + \frac{1}{2}\int_0^{2\pi}(w'/w)^2 \ge \pi$, the log-mean bound $\int_0^1 \log f \le -\log\pi$, the negative-exponent bound $\int_0^1 f^p \ge \pi^{-p}$ ($p < 0$), and the sharp global upper bound $\int_0^1 f^p \le \pi^{-p}$ for all $p \in (0, 2]$, each with constant-width equality rigidity. Theorem~6.6 proves the sharp local phase transition at $p = 7$ with quadratic stability coefficient $\frac{p(7 - p)}{8}\pi^{1 - p}$ for $0 < p < 7$ and second-harmonic instability for $p > 7$. Theorem~6.7 proves global subcritical symmetry breaking for all $p \ge 13/2$ via the explicit centrally symmetric $C^\infty$ curvature density $\rho(\theta) = Z^{-1}(25\cos^{600}\theta + \sin^{32}\theta)$.
+
+\item \textbf{Antipodal trough-curvature obstruction and decoy refutation (Section~7, Theorems 7.1--7.2).} Theorem~7.1 proves without assuming $K \in C^2_+$ that every local minimum $x_0$ of any rolling-width function $f$ admits an antipodal local minimum $x_1 \in (x_0, x_0 + 1)$ with $f(x_1) = f(x_0)$ such that $(f(x_0)f''(x_0))^{-1/2} + (f(x_1)f''(x_1))^{-1/2} \ge 2$ and hence $\min(f(x_0)f''(x_0), f(x_1)f''(x_1)) \le 1$, proves sharpness of equality along a full one-parameter asymmetric family $f(x_0)f''(x_0) = (1 + 5b)^{-2}$, $f(x_1)f''(x_1) = (1 - 5b)^{-2}$ for $|b| < 1/20$, and shows that at global maxima $f(x_m)f''(x_m)$ can be arbitrarily negative. Theorem~7.2 applies this obstruction to refute the smooth $1/2$-periodic decoy $f_{\mathrm{dec}}(x) = \frac{3}{10} - \frac{3}{100}\cos(4\pi x)$, which satisfies $f_{\mathrm{dec}}(x) \in [27/100, 33/100] \ni 1/\pi$, $\int_0^1 f_{\mathrm{dec}} = 3/10 < 1/\pi$, $\int_0^1 f_{\mathrm{dec}}^2 = 1809/20000 < 1/\pi^2$, and $\int_0^1 f_{\mathrm{dec}}^{-1} > \pi$, yet violates Theorem~7.1 because $f_{\mathrm{dec}}(0)f_{\mathrm{dec}}''(0) = \frac{81}{625}\pi^2 > 1$.
+
+\item \textbf{Unified synthesis, open problems, and declaration correspondence (Section~8, Theorem~8.1).} Theorem~8.1 collects the principal equivalences, rigidity theorems, inequalities, and counterexamples in a single eight-part statement, followed by open questions and the complete declaration map for \texttt{Math\allowbreak over\allowbreak flow\allowbreak 291143.\allowbreak lean}.
+
+\end{itemize}
+
+\section{Planar Rolling Kinematics, Support Curves, and Smooth Boundaries}
+
+\subsection{Kinematic rolling height and support curves}
+
+When $K \subset \mathbb{R}^2$ rests on the horizontal axis $\{q_1 = 0\}$ with contact point $p_0 \in K$ at $(x, 0)$ and outward contact normal $u(\theta)$ rotated to the downward vertical $(0, -1) = u(-\pi/2)$, the rigid placement of $K$ is
+
+\begin{equation}
+\mathcal{P}_{p_0, \theta, x}(p) = R_{-(\theta + \pi/2)}(p - p_0) + (x, 0). \tag{3}
+\end{equation}
+
+\begin{theorem}[{Kinematic rolling height, \texttt{roll\allowbreak ing\string_\allowbreak height\string_\allowbreak eq\string_\allowbreak width\allowbreak Fun}}]
+Let $K \subset \mathbb{R}^2$ be compact, let $p_0 \in K$ and $\theta \in \mathbb{R}$ satisfy $\langle p_0, u(\theta) \rangle = h_K(\theta)$, and let $x \in \mathbb{R}$. Under the rigid motion $\mathcal{P} = \mathcal{P}_{p_0, \theta, x}$ in $(3)$, one has $\mathcal{P}(p_0) = (x, 0)$, every $q \in \mathcal{P}(K)$ satisfies $q_1 \ge 0$, and
+
+\begin{equation}
+\sup_{q \in \mathcal{P}(K)} q_1 = w_K(\theta) = h_K(\theta) + h_K(\theta + \pi). \tag{4}
+\end{equation}
+
+\end{theorem}
+
+\begin{proof}
+Directly, $\mathcal{P}(p_0) = R_{-(\theta + \pi/2)}(0) + (x, 0) = (x, 0)$. Since $\sin(-(\theta + \pi/2)) = -\cos\theta$ and $\cos(-(\theta + \pi/2)) = -\sin\theta$, the vertical coordinate of $\mathcal{P}(p)$ equals
+
+\[
+(\mathcal{P}(p))_1 = -\cos\theta\,(p_0' - p_{0,0}) - \sin\theta\,(p_1' - p_{0,1}) = \langle p_0, u(\theta) \rangle - \langle p, u(\theta) \rangle = h_K(\theta) - \langle p, u(\theta) \rangle
+\]
+
+for every $p = (p_0', p_1') \in \mathbb{R}^2$. If $p \in K$, then $\langle p, u(\theta) \rangle \le h_K(\theta)$ by compactness of $K$ and definition of $h_K(\theta)$, giving $(\mathcal{P}(p))_1 \ge 0$. Moreover $-\langle p, u(\theta) \rangle = \langle p, u(\theta + \pi) \rangle$ because $u(\theta + \pi) = -u(\theta)$, so the set of vertical coordinates $\{(\mathcal{P}(p))_1 : p \in K\}$ is the translate $h_K(\theta) + \{\langle p, u(\theta + \pi) \rangle : p \in K\}$. Since $K$ is nonempty ($p_0 \in K$) and compact, taking the supremum gives $h_K(\theta) + h_K(\theta + \pi) = w_K(\theta)$.
+
+\end{proof}
+
+For a compact strictly convex body $K$, a map $\gamma : \mathbb{R} \to \mathbb{R}^2$ is a \emph{support curve} of $K$ (\texttt{Is\allowbreak Support\allowbreak Curve}) if $\gamma(\theta) \in K$ and $\langle \gamma(\theta), u(\theta) \rangle = h_K(\theta)$ for every $\theta \in \mathbb{R}$. We define the \emph{signed arc length} (\texttt{signed\allowbreak Arc\allowbreak Len\allowbreak gth}) from base angle $\theta_0$ to $\theta$ via the real-valued total variation $V_a^b(\gamma) = (\mathrm{Var}_{[a, b]}(\gamma))_{\mathbb{R}}$:
+
+\begin{equation}
+s_{\gamma, \theta_0}(\theta) = \begin{cases} V_{\theta_0}^\theta(\gamma) & \text{if } \theta_0 \le \theta, \\ -V_\theta^{\theta_0}(\gamma) & \text{if } \theta < \theta_0. \end{cases} \tag{5}
+\end{equation}
+
+We say $K$ \emph{has unit perimeter} (\texttt{Has\allowbreak Unit\allowbreak Perimeter}) if there exists a support curve $\gamma$ of $K$ with $V_0^{2\pi}(\gamma) = 1$, and $K$ \emph{has a smooth boundary} (\texttt{Is\allowbreak Smooth\allowbreak Bound\allowbreak ary}) if every $p \in \partial K$ admits a unique unit outer normal: whenever $v_1, v_2 \in \mathbb{R}^2$ satisfy $\|v_1\| = \|v_2\| = 1$ and $\langle q - p, v_i \rangle \le 0$ for all $q \in K$, one has $v_1 = v_2$ \cite{ref15}.
+
+\begin{theorem}[{Support-curve uniqueness and rectified arc length, \texttt{strictly\allowbreak Convex\allowbreak Body\string_\allowbreak support\allowbreak Curve\string_\allowbreak unique}}]
+Let $K \subset \mathbb{R}^2$ be a compact strictly convex body. There exists a unique support curve $\gamma : \mathbb{R} \to \mathbb{R}^2$ of $K$. Moreover, $\gamma$ is continuous and $2\pi$-periodic, $\gamma(\mathbb{R}) = \partial K$, $\gamma$ has bounded variation on $[0, 2\pi]$ with $0 < V_0^{2\pi}(\gamma) < \infty$, and for every $\theta_0 \in \mathbb{R}$ the function $s_{\gamma, \theta_0}$ is continuous and monotone non-decreasing with $s_{\gamma, \theta_0}(\theta_0) = 0$ and, when $K$ has unit perimeter, $s_{\gamma, \theta_0}(\theta + 2\pi) = s_{\gamma, \theta_0}(\theta) + 1$ for all $\theta \in \mathbb{R}$.
+
+\end{theorem}
+
+\begin{proof}
+For each $\theta \in \mathbb{R}$, compactness and nonemptiness of $K$ give at least one $p \in K$ maximizing $\langle \cdot, u(\theta) \rangle$. If $p, q \in K$ are distinct maximizers, strict convexity places $\frac{1}{2}(p + q)$ in $\mathrm{int}(K)$, so $\frac{1}{2}(p + q) + \varepsilon u(\theta) \in K$ for small $\varepsilon > 0$, yielding $\langle \frac{1}{2}(p + q) + \varepsilon u(\theta), u(\theta) \rangle = h_K(\theta) + \varepsilon > h_K(\theta)$, a contradiction. Thus $\gamma(\theta)$ is uniquely determined, and $2\pi$-periodicity of $u$ forces $\gamma(\theta + 2\pi) = \gamma(\theta)$. For continuity, if $\theta_n \to \theta$, any cluster point $p \in K$ of $\gamma(\theta_n)$ satisfies $\langle p, u(\theta) \rangle = h_K(\theta)$ by Lipschitz continuity of $h_K$, so $p = \gamma(\theta)$; compactness of $K$ implies $\gamma(\theta_n) \to \gamma(\theta)$. Each $\gamma(\theta)$ lies in $\partial K$ because $\gamma(\theta) + \varepsilon u(\theta) \notin K$ for all $\varepsilon > 0$; conversely every $p \in \partial K$ admits a supporting unit normal $u(\theta)$ by the Hahn-Banach separation theorem applied to $\mathrm{int}(K)$ and $\{p\}$, giving $p = \gamma(\theta)$ and $\gamma(\mathbb{R}) = \partial K$.
+
+To bound the variation uniformly, pick a closed ball $\overline{B}(c, r/2) \subset K \subset \overline{B}(c, R)$ with $r > 0$ and $R > 0$. For any $\theta_1 \le \theta_2$ with $\theta_2 - \theta_1 \le \frac{r/2}{2R}$, write $\Delta = \gamma(\theta_2) - \gamma(\theta_1)$ and $\alpha = \theta_2 - \theta_1$. The support inequalities $\langle \Delta, u(\theta_1) \rangle \le 0 \le \langle \Delta, u(\theta_2) \rangle$ and $\langle \gamma(\theta_i) - c, u(\theta_i) \rangle \ge r/2$, combined with the elementary rotation identities for $u(\theta_2) - u(\theta_1)$ and $u^\perp(\theta_2) - u^\perp(\theta_1)$, yield the quantitative chord bound
+
+\begin{equation}
+\|\gamma(\theta_2) - \gamma(\theta_1)\| \le \frac{2R}{r/2}\bigl(\langle \gamma(\theta_2) - c, u^\perp(\theta_2) \rangle - \langle \gamma(\theta_1) - c, u^\perp(\theta_1) \rangle + R(\theta_2 - \theta_1)\bigr). \tag{6}
+\end{equation}
+
+In particular the auxiliary function $g(\theta) = \langle \gamma(\theta) - c, u^\perp(\theta) \rangle + R\theta$ is continuous and non-decreasing on every interval of length at most $\frac{r/2}{2R}$, and summing $(6)$ over any partition controls $V_a^b(\gamma)$ by $\frac{4R}{r}(g(b) - g(a)) < \infty$. Covering any compact interval $[a, b]$ by finitely many subintervals establishes bounded variation on every $[a, b]$, while continuity of $g$ implies $\lim_{\delta \to 0^+} V_a^{a + \delta}(\gamma) = \lim_{\delta \to 0^+} V_{a - \delta}^a(\gamma) = 0$. By additivity of total variation $V_a^c(\gamma) = V_a^b(\gamma) + V_b^c(\gamma)$ for $a \le b \le c$, the function $s_{\gamma, \theta_0}$ is monotone non-decreasing and continuous with $s_{\gamma, \theta_0}(\theta_0) = 0$. Positivity $V_0^{2\pi}(\gamma) > 0$ holds because $\gamma(0) \ne \gamma(\pi)$ (as $\langle \gamma(0) - \gamma(\pi), u(0) \rangle = w_K(0) \ge r > 0$). Finally, $2\pi$-periodicity of $\gamma$ makes $V_\theta^{\theta + 2\pi}(\gamma) = V_0^{2\pi}(\gamma)$ independent of $\theta$, giving $s_{\gamma, \theta_0}(\theta + 2\pi) = s_{\gamma, \theta_0}(\theta) + 1$ whenever $V_0^{2\pi}(\gamma) = 1$.
+
+\end{proof}
+
+\subsection{Smooth boundary equivalence and circle calibration}
+
+\begin{theorem}[{Smooth boundary characterization, \texttt{smooth\allowbreak Bound\allowbreak ary\string_\allowbreak iff\string_\allowbreak strict\allowbreak Mono\string_\allowbreak arc\allowbreak Len\allowbreak gth}}]
+Let $K \subset \mathbb{R}^2$ be a compact strictly convex body with support curve $\gamma$, and let $\theta_0 \in \mathbb{R}$. Then $K$ has a smooth boundary if and only if $s_{\gamma, \theta_0}$ is strictly increasing on $\mathbb{R}$.
+
+\end{theorem}
+
+\begin{proof}
+By additivity of total variation, $s_{\gamma, \theta_0}$ is strictly increasing if and only if $\gamma$ is non-constant on every non-degenerate interval $[a, b]$ with $a < b$. Suppose $K$ has a smooth boundary and $a < b$. Choose $c = \min(b, a + \pi)$, so $0 < c - a \le \pi$. If $c - a < \pi$, then $u(a) \ne u(c)$, so uniqueness of the outer normal at $\gamma(a) \in \partial K$ forces $\gamma(a) \ne \gamma(c)$; if $c - a = \pi$, then $u(a + \pi/2) \ne u(a)$ yields $\gamma(a + \pi/2) \ne \gamma(a)$ with $a + \pi/2 \in [a, b]$. Hence $V_a^b(\gamma) > 0$ and $s_{\gamma, \theta_0}(a) < s_{\gamma, \theta_0}(b)$.
+
+Conversely, suppose $s_{\gamma, \theta_0}$ is strictly increasing, let $p \in \partial K$, and let $v_1, v_2$ be supporting unit outer normals at $p$. Write $v_1 = u(\theta_1)$ and $v_2 = u(\theta_2)$ with $\theta_1 \le \theta_2 < \theta_1 + 2\pi$, so $\gamma(\theta_1) = \gamma(\theta_2) = p$. If $\theta_1 < \theta_2$, then for every $\theta \in (\theta_1, \theta_2)$ one cannot have $\theta_2 - \theta_1 = \pi$ (otherwise $w_K(\theta_1) = 0$, contradicting $\mathrm{int}(K) \ne \emptyset$); replacing $(\theta_1, \theta_2)$ by $(\theta_2, \theta_1 + 2\pi)$ if $\theta_2 - \theta_1 > \pi$, we obtain an interval $[\alpha, \beta]$ with $0 < \beta - \alpha < \pi$ and $\gamma(\alpha) = \gamma(\beta) = p$. For every $\theta \in [\alpha, \beta]$, $u(\theta)$ is a positive linear combination $\lambda_1 u(\alpha) + \lambda_2 u(\beta)$ with $\lambda_1, \lambda_2 \ge 0$, so every $q \in K$ satisfies $\langle q - p, u(\theta) \rangle \le 0$, giving $\gamma(\theta) = p$ identically on $[\alpha, \beta]$ and hence $s_{\gamma, \theta_0}(\alpha) = s_{\gamma, \theta_0}(\beta)$, contradicting strict monotonicity. Thus $\theta_1 = \theta_2$ and $v_1 = v_2$.
+
+\end{proof}
+
+A function $f : \mathbb{R} \to \mathbb{R}$ is a \emph{rolling-width function of $K$} (\texttt{Is\allowbreak Rolling\allowbreak Width\allowbreak Of}) if $K$ is a compact strictly convex body of unit perimeter with smooth boundary and there exist a support curve $\gamma$ of $K$ and a base angle $\theta_0 \in \mathbb{R}$ such that $f(s_{\gamma, \theta_0}(\theta)) = w_K(\theta)$ for all $\theta \in \mathbb{R}$; we say $f$ is a \emph{rolling-width function} (\texttt{Is\allowbreak Rolling\allowbreak Width\allowbreak Function}) if it is a rolling-width function of some such $K$. A compact strictly convex unit-perimeter body $K$ is a \emph{$C^2_+$ body} (\texttt{Is\allowbreak C2\allowbreak Plus\allowbreak Body}) if $h_K \in C^2(\mathbb{R})$ and $\rho_K(\theta) = h_K(\theta) + h_K''(\theta) > 0$ for all $\theta \in \mathbb{R}$ (which automatically implies a smooth boundary because $\gamma(\theta) = h_K(\theta)u(\theta) + h_K'(\theta)u^\perp(\theta)$ satisfies $\gamma'(\theta) = \rho_K(\theta)u^\perp(\theta)$ and $s_{\gamma, \theta_0}(\theta) = \int_{\theta_0}^\theta \rho_K(t)\,dt$).
+
+\begin{theorem}[{Euclidean circle calibration, \texttt{roll\allowbreak ing\allowbreak Width\string_\allowbreak euclidean\allowbreak Circle}}]
+For every center $c \in \mathbb{R}^2$, the closed disk $K = \overline{B}(c, 1/(2\pi))$ is a centrally symmetric $C^2_+$ body and has the constant rolling-width function $f(x) = 1/\pi$.
+
+\end{theorem}
+
+\begin{proof}
+Compactness, convexity, central symmetry about $c$, nonempty interior (since $1/(2\pi) > 0$), and strict convexity (by strict convexity of the Euclidean norm on $\mathbb{R}^2$) are immediate. For each $\theta \in \mathbb{R}$, Cauchy-Schwarz gives $h_K(\theta) = \langle c, u(\theta) \rangle + \frac{1}{2\pi}$, attained uniquely at $\gamma(\theta) = c + \frac{1}{2\pi}u(\theta) \in K$. Thus $h_K \in C^\infty(\mathbb{R})$, $h_K(\theta) + h_K''(\theta) = \frac{1}{2\pi} > 0$, $V_0^{2\pi}(\gamma) = \int_0^{2\pi} \|\gamma'(\theta)\|\,d\theta = \int_0^{2\pi} \frac{1}{2\pi}\,d\theta = 1$, and $w_K(\theta) = h_K(\theta) + h_K(\theta + \pi) = \frac{1}{\pi}$ for all $\theta \in \mathbb{R}$.
+\end{proof}
+
+\section{Universal Cauchy-Sine Representation and Cornered Extension}
+
+\subsection{The Cauchy-sine integral characterization}
+
+For any function $\Theta : \mathbb{R} \to \mathbb{R}$, define the \emph{Cauchy-sine width functional} (\texttt{cauchy\allowbreak Sine\allowbreak Width}) by
+
+\begin{equation}
+\mathcal{W}_\Theta(\theta) = \frac{1}{2}\int_0^1 |\sin(\Theta(y) - \theta)|\,dy, \qquad \theta \in \mathbb{R}. \tag{7}
+\end{equation}
+
+A map $\Theta : \mathbb{R} \to \mathbb{R}$ is an \emph{admissible angle profile} (\texttt{Is\allowbreak Admissible\allowbreak Angle\allowbreak Profile}) if $\Theta$ is continuous, strictly increasing, and obeys the $(1, 2\pi)$-quasiperiodicity and unit-tangent closure conditions
+
+\begin{equation}
+\Theta(x + 1) = \Theta(x) + 2\pi \quad (\forall x \in \mathbb{R}), \qquad \int_0^1 \cos\Theta(y)\,dy = 0, \qquad \int_0^1 \sin\Theta(y)\,dy = 0. \tag{8}
+\end{equation}
+
+Geometrically, the two zero-mean identities ensure that the unit-speed planar curve $\eta(x) = \int_0^x u^\perp(\Theta(y))\,dy$ closes after period $1$, so the two complementary half-turns where $\sin(\Theta(y) - \theta)$ has opposite signs contribute equal and opposite signed heights whose difference yields twice the directional width. Dropping continuity and replacing strict monotonicity by monotonicity (non-decreasingness) while retaining $(8)$ defines a \emph{corner angle profile} (see \texttt{Is\allowbreak Cor\allowbreak ner\allowbreak An\allowbreak gle\allowbreak Pro\allowbreak file}), with one-sided angle limits
+
+\begin{equation}
+\Theta^-(x) = \sup_{y < x} \Theta(y), \qquad \Theta^+(x) = \inf_{y > x} \Theta(y) \tag{9}
+\end{equation}
+
+(\texttt{left\allowbreak Angle} and \texttt{right\allowbreak Angle}), which satisfy $\Theta^-(x) \le \Theta(x) \le \Theta^+(x)$, $\Theta^\pm(x + 1) = \Theta^\pm(x) + 2\pi$, and $\Theta^-(x) = \Theta^+(x) = \Theta(x)$ wherever $\Theta$ is continuous.
+
+\begin{theorem}[{Universal Cauchy-sine integral characterization, \texttt{is\allowbreak Rolling\allowbreak Width\allowbreak Function\string_\allowbreak iff\string_\allowbreak cauchy\allowbreak Sine}}]
+A function $f : \mathbb{R} \to \mathbb{R}$ is a rolling-width function of a smooth compact strictly convex planar body of unit perimeter if and only if there exists an admissible angle profile $\Theta : \mathbb{R} \to \mathbb{R}$ satisfying $(8)$ such that
+
+\begin{equation}
+f(x) = \mathcal{W}_\Theta(\Theta(x)) = \frac{1}{2}\int_0^1 |\sin(\Theta(y) - \Theta(x))|\,dy \qquad \text{for all } x \in \mathbb{R}. \tag{10}
+\end{equation}
+
+\end{theorem}
+
+\begin{proof}
+\emph{Sufficiency.} Let $\Theta$ be an admissible angle profile satisfying $(8)$, and define the $C^1$ curve $\eta : \mathbb{R} \to \mathbb{R}^2$ by $\eta(x) = \int_0^x u^\perp(\Theta(y))\,dy$. By the two zero-mean identities in $(8)$ and $\Theta(y + 1) = \Theta(y) + 2\pi$, the curve $\eta$ is $1$-periodic with $\|\eta'(x)\| = \|u^\perp(\Theta(x))\| = 1$ everywhere. Let $S : \mathbb{R} \to \mathbb{R}$ be the continuous strictly increasing inverse of $\Theta$, so $\Theta(S(\theta)) = \theta$, $S(\Theta(x)) = x$, and $S(\theta + 2\pi) = S(\theta) + 1$, and set $\gamma(\theta) = \eta(S(\theta))$ and $K = \mathrm{conv}(\eta(\mathbb{R}))$.
+
+For any $\theta \in \mathbb{R}$ and $x \in [S(\theta), S(\theta) + 1]$, write
+
+\begin{equation}
+\langle \eta(x) - \eta(S(\theta)), u(\theta) \rangle = \int_{S(\theta)}^x \langle u^\perp(\Theta(y)), u(\theta) \rangle\,dy = -\int_{S(\theta)}^x \sin(\Theta(y) - \theta)\,dy. \tag{11}
+\end{equation}
+
+Because $\Theta$ is strictly increasing, $\sin(\Theta(y) - \theta) > 0$ on $(S(\theta), S(\theta + \pi))$ and $\sin(\Theta(y) - \theta) < 0$ on $(S(\theta + \pi), S(\theta + 2\pi))$, while the full-period integral over $[S(\theta), S(\theta) + 1]$ vanishes by $1$-periodicity of $\eta$. Hence $(11)$ is strictly negative for every $x \in (S(\theta), S(\theta) + 1)$, proving that $\gamma(\theta) = \eta(S(\theta))$ is the \emph{unique} point of $\eta(\mathbb{R})$ attaining $\sup_{q \in \eta(\mathbb{R})} \langle q, u(\theta) \rangle$, and attains its minimum uniquely at $x = S(\theta + \pi)$. Taking the closed convex hull $K = \mathrm{conv}(\eta(\mathbb{R}))$ (compact by Caratheodory's theorem since $\eta([0, 1])$ is compact) preserves the directional supremum $h_K(\theta) = \langle \gamma(\theta), u(\theta) \rangle$ and exposes each $\gamma(\theta)$ strictly. More strongly, $K$ coincides with the intersection of supporting half-spaces $\{p \in \mathbb{R}^2 : \forall \theta,\ \langle p, u(\theta) \rangle \le \langle \gamma(\theta), u(\theta) \rangle\}$; the strict inequality in $(11)$ yields strict convexity of $K$, nonemptiness of $\mathrm{int}(K)$ (as the minimum width $\min_\theta w_K(\theta)$ is strictly positive and $K$ contains an inscribed open disk), and $\gamma$ is the unique support curve of $K$. Since $\|\eta'\| \equiv 1$ and $S$ is continuous and strictly increasing, the arc-length change of variables yields $s_{\gamma, \Theta(0)}(\theta) = V_{\Theta(0)}^\theta(\gamma) = V_0^{S(\theta)}(\eta) = S(\theta)$ for all $\theta \in \mathbb{R}$. In particular $V_0^{2\pi}(\gamma) = S(2\pi) - S(0) = 1$, $K$ has a smooth boundary by Theorem~2.3 (as $S$ is strictly increasing), and evaluating $(11)$ at $x = S(\theta + \pi)$ gives
+
+\[
+w_K(\theta) = \langle \gamma(\theta) - \gamma(\theta + \pi), u(\theta) \rangle = \int_{S(\theta)}^{S(\theta + \pi)} \sin(\Theta(y) - \theta)\,dy = -\int_{S(\theta + \pi)}^{S(\theta) + 1} \sin(\Theta(y) - \theta)\,dy.
+\]
+
+Averaging the two equal halves and applying $1$-periodicity of $y \mapsto |\sin(\Theta(y) - \theta)|$ gives $w_K(\theta) = \frac{1}{2}\int_0^1 |\sin(\Theta(y) - \theta)|\,dy = \mathcal{W}_\Theta(\theta)$, so $f(x) = w_K(\Theta(x)) = \mathcal{W}_\Theta(\Theta(x))$ is a rolling-width function of $K$.
+
+\emph{Necessity.} Let $K$ be a smooth strictly convex unit-perimeter body with support curve $\gamma$, base angle $\theta_0$, and $f(s_{\gamma, \theta_0}(\theta)) = w_K(\theta)$. By Theorems 2.2 and 2.3, $S = s_{\gamma, \theta_0}$ is continuous and strictly increasing with $S(\theta_0) = 0$ and $S(\theta + 2\pi) = S(\theta) + 1$. Its inverse $\Theta : \mathbb{R} \to \mathbb{R}$ is continuous and strictly increasing with $\Theta(0) = \theta_0$ and $\Theta(x + 1) = \Theta(x) + 2\pi$. Setting $\eta(x) = \gamma(\Theta(x))$, the chord-variation estimate gives $\|\eta(x_2) - \eta(x_1)\| \le |x_2 - x_1|$ for all $x_1, x_2 \in \mathbb{R}$ (so $\eta$ is $1$-Lipschitz and $1$-periodic), while for any $x_1 < x_2$ with $\Theta(x_2) - \Theta(x_1) < \pi$ the support inequalities $\langle \eta(x_2) - \eta(x_1), u(\Theta(x_1)) \rangle \le 0 \le \langle \eta(x_2) - \eta(x_1), u(\Theta(x_2)) \rangle$ together with continuity of $\Theta$ determine the derivative of $\eta$ at every $x \in \mathbb{R}$. Indeed, projecting $\eta(x + h) - \eta(x)$ onto $u(\Theta(x))$ gives $o(h)$ because $\langle \eta(x + h) - \eta(x), u(\Theta(x)) \rangle \le 0$ and $\langle \eta(x + h) - \eta(x), u(\Theta(x + h)) \rangle \ge 0$ with $u(\Theta(x + h)) - u(\Theta(x)) = o(1)$, while comparing the $u^\perp(\Theta(x))$-projection over a fine partition against total variation $h$ yields $\langle \eta(x + h) - \eta(x), u^\perp(\Theta(x)) \rangle = h + o(h)$. Thus $\eta'(x) = u^\perp(\Theta(x))$ everywhere on $\mathbb{R}$, so $\frac{d}{dy}\langle \eta(y), u(\theta) \rangle = -\sin(\Theta(y) - \theta)$. Integrating over $[0, 1]$ and using $\eta(1) = \eta(0)$ yields both closure equations in $(8)$, so $\Theta$ is an admissible angle profile. Integrating $-\sin(\Theta(y) - \theta)$ over $[S(\theta), S(\theta + \pi)]$ and $[S(\theta + \pi), S(\theta) + 1]$ yields $w_K(\theta) = \mathcal{W}_\Theta(\theta)$, hence $f(x) = w_K(\Theta(x)) = \mathcal{W}_\Theta(\Theta(x))$.
+
+\end{proof}
+
+\subsection{Cornered strictly convex bodies, Reuleaux triangle, and circular lens}
+
+When $\partial K$ is strictly convex of unit perimeter but not smooth, the signed arc length $S = s_{\gamma, \theta_0}$ remains continuous and non-decreasing, and each corner $p = \gamma(\theta)$ corresponds to a flat plateau $S^{-1}(\{x\}) = [\Theta^-(x), \Theta^+(x)]$ over which $K$ pivots at fixed rolled coordinate $x$ while its upper support height sweeps the interval $F(x) = \{w_K(\theta) : S(\theta) = x\}$ (\texttt{Is\allowbreak Corner\allowbreak Rolling\allowbreak Profile\allowbreak Of}). We say $f$ is a \emph{single-valued rolling-width function of $K$} (\texttt{Is\allowbreak Single\allowbreak Valued\allowbreak Rolling\allowbreak Width\allowbreak Of}) if $w_K(\theta) = f(s_{\gamma, \theta_0}(\theta))$ for all $\theta \in \mathbb{R}$.
+
+\begin{theorem}[{Cornered strictly convex body extension, \texttt{corner\string_\allowbreak strictly\allowbreak Convex\allowbreak Body\string_\allowbreak iff\string_\allowbreak angle\allowbreak Profile}}]
+For every set-valued map $F : \mathbb{R} \to \mathcal{P}(\mathbb{R})$, there exists a compact strictly convex unit-perimeter body $K \subset \mathbb{R}^2$ having corner rolling profile $F$ if and only if there exists a corner angle profile $\Theta : \mathbb{R} \to \mathbb{R}$ such that $\Theta^+(x) - \Theta^-(x) < \pi$ for all $x \in \mathbb{R}$ and
+
+\begin{equation}
+F(x) = \mathcal{W}_\Theta\bigl([\Theta^-(x), \Theta^+(x)]\bigr) \qquad \text{for all } x \in \mathbb{R}. \tag{12}
+\end{equation}
+
+Moreover, for any corner angle profile $\Theta$, a single-valued function $f : \mathbb{R} \to \mathbb{R}$ satisfies $\mathcal{W}_\Theta(\theta) = f(x)$ for all $x \in \mathbb{R}$ and all $\theta \in [\Theta^-(x), \Theta^+(x)]$ if and only if $\mathcal{W}_\Theta$ is constant on each corner fan $[\Theta^-(x), \Theta^+(x)]$.
+
+\end{theorem}
+
+\begin{proof}
+Given a compact strictly convex unit-perimeter body $K$ with support curve $\gamma$ and $S = s_{\gamma, \theta_0}$, define the generalized inverse $\Theta(x) = \inf\{\theta \in \mathbb{R} : x \le S(\theta)\}$. Monotonicity, continuity, and $S(\theta + 2\pi) = S(\theta) + 1$ imply that $\Theta$ is monotone non-decreasing with $\Theta(x + 1) = \Theta(x) + 2\pi$ and that $S(\theta) = x$ if and only if $\theta \in [\Theta^-(x), \Theta^+(x)]$. If $\Theta^+(x) - \Theta^-(x) \ge \pi$ for some $x$, then $\gamma(\Theta^-(x)) = \gamma(\Theta^-(x) + \pi)$ because $S$ is constant on $[\Theta^-(x), \Theta^+(x)]$, forcing $w_K(\Theta^-(x)) = 0$ and contradicting $\mathrm{int}(K) \ne \emptyset$; hence $\Theta^+(x) - \Theta^-(x) < \pi$. Since the jump set $\{x : \Theta^-(x) < \Theta^+(x)\}$ is at most countable, the $1$-Lipschitz $1$-periodic curve $\eta(x) = \gamma(\Theta(x))$ satisfies $\eta'(x) = u^\perp(\Theta(x))$ at every continuity point of $\Theta$, hence almost everywhere on $\mathbb{R}$. By the fundamental theorem of calculus for Lipschitz functions with bounded a.e. derivative, $\eta(1) - \eta(0) = 0$ yields the closure equations in $(8)$, and partitioning $[x_0, x_0 + 1]$ at the threshold $S(\theta + \pi)$ yields $w_K(\theta) = \mathcal{W}_\Theta(\theta)$ for every $\theta \in \mathbb{R}$, establishing $(12)$.
+
+Conversely, given a corner angle profile $\Theta$ with $\Theta^+(x) - \Theta^-(x) < \pi$ for all $x$, set $\eta(x) = \int_0^x u^\perp(\Theta(y))\,dy$ (monotone functions are Borel measurable and bounded on compact intervals, so $\eta$ is $1$-Lipschitz and $1$-periodic), define $S(\theta) = \sup\{y \in \mathbb{R} : \Theta(y) < \theta\}$ (which is continuous and non-decreasing with $S(\theta + 2\pi) = S(\theta) + 1$, and satisfies $S(\theta) = x$ precisely when $\theta \in [\Theta^-(x), \Theta^+(x)]$), and let $\gamma(\theta) = \eta(S(\theta))$ and $K = \{p \in \mathbb{R}^2 : \forall \theta,\ \langle p, u(\theta) \rangle \le \langle \gamma(\theta), u(\theta) \rangle\}$. Because $\Theta^+(x) - \Theta^-(x) < \pi$, for every $\theta$ the function $y \mapsto \sin(\Theta(y) - \theta)$ cannot vanish identically on $(S(\theta), S(\theta + \pi))$ nor on $(S(\theta + \pi), S(\theta) + 1)$, yielding $\gamma(\theta) \in K$, strict exposure of $\eta(\mathbb{R})$ except along corner fans where $\gamma$ is constant, strict convexity and nonempty interior of $K$ (since $\langle p - \gamma(\theta), u(\theta) \rangle \le 0$ holds with positive minimum width $\min_\theta \mathcal{W}_\Theta(\theta) > 0$, and the envelope agrees with $\mathrm{conv}(\eta(\mathbb{R}))$), unit-speed arc length $s_{\gamma, \theta_0}(\theta) = S(\theta) - S(\theta_0)$ (shifting by $S(\theta_0)$ or normalizing $x$ at $0$), and $w_K(\theta) = \mathcal{W}_\Theta(\theta)$, which gives $(12)$. The single-valued equivalence is immediate because $[\Theta^-(x), \Theta^+(x)]$ is nonempty for every $x$.
+
+\end{proof}
+
+\begin{theorem}[{Reuleaux triangle versus circular lens dichotomy, \texttt{corner\string_\allowbreak reuleaux\allowbreak Triangle\string_\allowbreak and\string_\allowbreak lens\string_\allowbreak dichotomy}}]
+Both regimes of Theorem~3.2 occur among non-smooth compact strictly convex unit-perimeter bodies:
+
+\begin{enumerate}[leftmargin=2em]
+
+\item The unit-perimeter Reuleaux triangle $K_R$ is a non-smooth compact strictly convex body of unit perimeter admitting the single-valued constant rolling-width function $f(x) = 1/\pi$.
+
+\item The unit-perimeter symmetric $\pi/3$ circular lens $K_L$ is a non-smooth compact strictly convex unit-perimeter body admitting no single-valued rolling-width function; its corner rolling profile $F$ contains at a corner $x$ both extreme widths
+
+\end{enumerate}
+
+\begin{equation}
+\frac{9}{8\pi} \in F(x), \qquad \frac{3\sqrt{3}}{4\pi} \in F(x), \qquad \frac{9}{8\pi} < \frac{3\sqrt{3}}{4\pi}. \tag{13}
+\end{equation}
+
+\end{theorem}
+
+\begin{proof}
+For (1), take the intersection $K_R = \bigcap_{j = 0}^2 \overline{B}(v_j, 1/\pi)$ where $v_0, v_1, v_2$ are the vertices of an equilateral triangle of side length $1/\pi$, or equivalently define the corner angle profile $\Theta_R$ on $[0, 1)$ by alternating three linear arcs of slope $\pi$ and length $1/3$ with three corner jumps of size $\pi/3 < \pi$:
+
+\begin{equation}
+\Theta_R(x) = \pi x + \frac{\pi}{3}\lfloor 3x \rfloor. \tag{14}
+\end{equation}
+
+By three-fold rotational symmetry $\Theta_R(x + 1/3) = \Theta_R(x) + 2\pi/3$, the closure integral $\int_0^1 e^{i\Theta_R(y)}\,dy$ gets multiplied by $e^{2\pi i/3} \ne 1$ and therefore vanishes; each jump has size $\pi/3 < \pi$, proving $\neg\mathrm{IsSmoothBoundary}(K_R)$ by Theorem~2.3; and a direct three-arc integration of $(7)$ shows $\mathcal{W}_{\Theta_R}(\theta) = 1/\pi$ for \emph{every} $\theta \in \mathbb{R}$, including throughout the three corner fans $[0, \pi/3]$, $[2\pi/3, \pi]$, and $[4\pi/3, 5\pi/3]$ \cite{ref11}. Thus $K_R$ has single-valued rolling width $1/\pi$.
+
+For (2), take the symmetric intersection of two disks of radius $r_L = 3/(4\pi)$ whose boundary arcs each subtend central angle $2\pi/3$ (so total perimeter is $2 \cdot \frac{2\pi}{3} \cdot \frac{3}{4\pi} = 1$), encoded by the corner angle profile
+
+\begin{equation}
+\Theta_L(x) = \frac{4\pi}{3}x + \frac{\pi}{3}\lfloor 2x \rfloor. \tag{15}
+\end{equation}
+
+Half-period shift $\Theta_L(x + 1/2) = \Theta_L(x) + \pi$ forces $\int_0^1 e^{i\Theta_L(y)}\,dy = 0$, and the two corner jumps at $x \in \frac{1}{2}\mathbb{Z}$ have size $\pi/3 < \pi$ (so $K_L$ is not smooth). At $x = 0$, the corner fan is $[\Theta_L^-(0), \Theta_L^+(0)] = [-\pi/3, 0]$. Using the change of variables $dy = \frac{3}{4\pi}\,d\alpha$ on $(0, 2\pi/3)$ and $(\pi, 5\pi/3)$ in $(7)$ yields $\mathcal{W}_{\Theta_L}(\theta) = \frac{3}{4\pi}\int_0^{2\pi/3} |\sin(\alpha - \theta)|\,d\alpha$. At $\theta = 0$ (and $\theta = -\pi/3$), $\sin\alpha \ge 0$ on $[0, 2\pi/3]$, giving $\mathcal{W}_{\Theta_L}(0) = \frac{3}{4\pi}(1 - \cos\frac{2\pi}{3}) = \frac{9}{8\pi}$. At the midpoint $\theta = -\pi/6 \in [-\pi/3, 0]$, $\alpha - \theta \in [\pi/6, 5\pi/6]$ gives $\mathcal{W}_{\Theta_L}(-\pi/6) = \frac{3}{4\pi}(\cos\frac{\pi}{6} - \cos\frac{5\pi}{6}) = \frac{3\sqrt{3}}{4\pi}$. Since $(3/2)^2 = 9/4 < 3 = (\sqrt{3})^2$, one has $\frac{9}{8\pi} < \frac{3\sqrt{3}}{4\pi}$, so $\mathcal{W}_{\Theta_L}$ is non-constant on $[-\pi/3, 0]$ and no single-valued rolling-width function exists.
+
+\end{proof}
+
+\section{Intrinsic $C^2_+$ Curvature-Involution System, Isowidth Cone, and Symmetry}
+
+\subsection{The curvature-involution differential characterization}
+
+A function $f : \mathbb{R} \to \mathbb{R}$ is a \emph{$C^2_+$ rolling-width function} (\texttt{Is\allowbreak C2\allowbreak Plus\allowbreak Rolling\allowbreak Width}) if it is a rolling-width function of some $C^2_+$ body $K$. For any $C^2_+$ body $K$, its support function $h = h_K \in C^2(\mathbb{R})$ is $2\pi$-periodic, its radius of curvature $\rho(\theta) = h(\theta) + h''(\theta)$ is strictly positive and continuous with $\int_0^{2\pi} \rho(\theta)\,d\theta = 1$, and its arc-length map $S(\theta) = \int_0^\theta \rho(t)\,dt$ is a $C^1$ diffeomorphism of $\mathbb{R}$ with $S'(\theta) = \rho(\theta) > 0$ and inverse $\Theta \in C^1(\mathbb{R})$ satisfying $\Theta'(x) = \kappa(x) = 1/\rho(\Theta(x)) > 0$. The antipodal angle shift $\theta \mapsto \theta + \pi$ conjugates under $S$ to a map $\tau(x) = S(\Theta(x) + \pi)$ (\texttt{Is\allowbreak Circle\allowbreak Involution}):
+
+\begin{equation}
+\tau \in C^1(\mathbb{R}), \qquad x < \tau(x) < x + 1, \qquad \tau(\tau(x)) = x + 1, \qquad \tau'(x) > 0 \qquad (\forall x \in \mathbb{R}). \tag{16}
+\end{equation}
+
+Note that $(16)$ implies $\tau(x + 1) = \tau(\tau(\tau(x))) = \tau(x) + 1$. We say $(f, \kappa, \tau)$ \emph{satisfies the curvature-involution system} (\texttt{Satisfies\allowbreak Curvature\allowbreak Involution\allowbreak System}) if:
+
+\begin{enumerate}[leftmargin=2em]
+
+\item $f \in C^1(\mathbb{R})$ is $1$-periodic with $f(x) > 0$ for all $x \in \mathbb{R}$;
+
+\item $\kappa \in C^0(\mathbb{R})$ is $1$-periodic with $\kappa(x) > 0$ for all $x \in \mathbb{R}$ and $\int_0^1 \kappa(x)\,dx = 2\pi$;
+
+\item $\tau$ is a circle involution satisfying $(16)$ and $f(\tau(x)) = f(x)$ for all $x \in \mathbb{R}$;
+
+\item the quotient $p(x) = f'(x)/\kappa(x)$ lies in $C^1(\mathbb{R})$ and, with $\Theta(x) = \int_0^x \kappa(t)\,dt$, the triple $(f, \kappa, \tau)$ obeys the coupled differential-functional and closure equations
+
+\end{enumerate}
+
+\begin{equation}
+\tau'(x) = \frac{\kappa(x)}{\kappa(\tau(x))}, \qquad \left(\frac{f'(x)}{\kappa(x)}\right)' + f(x)\kappa(x) = 1 + \tau'(x), \qquad \int_0^1 \cos\Theta(x)\,dx = \int_0^1 \sin\Theta(x)\,dx = 0. \tag{17}
+\end{equation}
+
+\begin{theorem}[{Intrinsic $C^2_+$ curvature-involution characterization, \texttt{is\allowbreak C2\allowbreak Plus\allowbreak Rolling\allowbreak Width\string_\allowbreak iff\string_\allowbreak curvature\allowbreak Involution}}]
+For every $f : \mathbb{R} \to \mathbb{R}$, the following three assertions are equivalent:
+
+\begin{enumerate}[leftmargin=2em]
+
+\item $f$ is a $C^2_+$ rolling-width function.
+
+\item There exist $\kappa, \tau : \mathbb{R} \to \mathbb{R}$ such that $(f, \kappa, \tau)$ satisfies the curvature-involution system $(16)$--$(17)$.
+
+\item There exists a $2\pi$-periodic $h \in C^2(\mathbb{R})$ with $h(\theta) + h''(\theta) > 0$ for all $\theta \in \mathbb{R}$, $\int_0^{2\pi}(h(\theta) + h''(\theta))\,d\theta = 1$, and $f\bigl(\int_0^\theta (h(t) + h''(t))\,dt\bigr) = h(\theta) + h(\theta + \pi)$ for all $\theta \in \mathbb{R}$.
+
+\end{enumerate}
+
+\end{theorem}
+
+\begin{proof}
+\emph{(1) implies (3).} If $K$ is a $C^2_+$ body with $f(s_{\gamma, \theta_0}(\theta)) = w_K(\theta)$, set $h(\theta) = h_K(\theta + \theta_0)$. Then $h \in C^2(\mathbb{R})$ is $2\pi$-periodic with $\rho(\theta) = h(\theta) + h''(\theta) > 0$. Differentiating $\gamma(\theta + \theta_0) = h(\theta)u(\theta) + h'(\theta)u^\perp(\theta)$ gives $\|\gamma'(\theta + \theta_0)\| = \rho(\theta)$, so $s_{\gamma, \theta_0}(\theta + \theta_0) = \int_0^\theta \rho(t)\,dt$, $\int_0^{2\pi}\rho(t)\,dt = V_0^{2\pi}(\gamma) = 1$, and $f(\int_0^\theta \rho(t)\,dt) = w_K(\theta + \theta_0) = h(\theta) + h(\theta + \pi)$.
+
+\emph{(3) implies (1).} Given $h$ as in (3), form the Minkowski envelope $K = \{p \in \mathbb{R}^2 : \forall \theta,\ \langle p, u(\theta) \rangle \le h(\theta)\}$ (\texttt{body\allowbreak From\allowbreak Support}). Set $\gamma(\theta) = h(\theta)u(\theta) + h'(\theta)u^\perp(\theta)$. For every $\varphi \in \mathbb{R}$, the auxiliary function $g_\varphi(\theta) = h(\theta) - \langle \gamma(\varphi), u(\theta) \rangle$ satisfies $g_\varphi(\varphi) = g_\varphi'(\varphi) = 0$ and $g_\varphi + g_\varphi'' = h + h'' = \rho > 0$, whence the positive-kernel Green representation
+
+\begin{equation}
+g_\varphi(\theta) = \int_\varphi^\theta \rho(t)\sin(\theta - t)\,dt \ge 0 \tag{18}
+\end{equation}
+
+(verified for $\theta \in [\varphi, \varphi + \pi]$ directly, and on $[\varphi - \pi, \varphi]$ by symmetry, with strict positivity for $\theta \notin \varphi + 2\pi\mathbb{Z}$) shows $\gamma(\varphi) \in K$, $\langle \gamma(\varphi), u(\varphi) \rangle = h(\varphi)$, hence $h_K = h$, strict convexity, nonempty interior (since $h$ exceeds the inscribed radius $\frac{1}{2}\min w > 0$ after translating by $\gamma(0) - h(0)u(0)$), smoothness of $\partial K$, and $V_0^{2\pi}(\gamma) = \int_0^{2\pi}\rho = 1$. Therefore $K$ is a $C^2_+$ body and $f$ is a rolling-width function of $K$.
+
+\emph{(3) implies (2).} Let $S(\theta) = \int_0^\theta \rho(t)\,dt$ with inverse $\Theta \in C^1(\mathbb{R})$, set $\kappa(x) = \Theta'(x) = 1/\rho(\Theta(x)) > 0$, and set $\tau(x) = S(\Theta(x) + \pi)$. Since $w(\theta) = h(\theta) + h(\theta + \pi) \in C^2(\mathbb{R})$ is strictly positive (by $(18)$ at $\theta = \varphi + \pi$), $f = w \circ \Theta \in C^1(\mathbb{R})$ is $1$-periodic, positive, and satisfies $f(\tau(x)) = w(\Theta(x) + \pi) = w(\Theta(x)) = f(x)$. Moreover $\int_0^1 \kappa(x)\,dx = \Theta(1) - \Theta(0) = 2\pi$, $\tau$ obeys $(16)$, and $\tau'(x) = \rho(\Theta(x) + \pi)\Theta'(x) = \kappa(x)/\kappa(\tau(x))$. By the chain rule, $f'(x)/\kappa(x) = w'(\Theta(x)) \in C^1(\mathbb{R})$, and differentiating again yields
+
+\[
+\left(\frac{f'(x)}{\kappa(x)}\right)' + f(x)\kappa(x) = \bigl(w''(\Theta(x)) + w(\Theta(x))\bigr)\kappa(x) = \bigl(\rho(\Theta(x)) + \rho(\Theta(x) + \pi)\bigr)\kappa(x) = 1 + \tau'(x).
+\]
+
+Finally, integrating by parts twice using $2\pi$-periodicity of $h$ gives $\int_0^1 \cos\Theta(x)\,dx = \int_0^{2\pi}(h(\theta) + h''(\theta))\cos\theta\,d\theta = 0$ and similarly $\int_0^1 \sin\Theta(x)\,dx = 0$.
+
+\emph{(2) implies (3).} Given $(f, \kappa, \tau)$, let $\Theta(x) = \int_0^x \kappa(t)\,dt$; since $\kappa > 0$ is $1$-periodic with $\int_0^1 \kappa = 2\pi$, $\Theta \in C^1(\mathbb{R})$ is strictly increasing with $\Theta(x + 1) = \Theta(x) + 2\pi$. Differentiating $\Theta(\tau(x)) - \Theta(x)$ gives $\kappa(\tau(x))\tau'(x) - \kappa(x) = 0$, so $\Theta(\tau(x)) = \Theta(x) + c$ for a constant $c \in (0, 2\pi)$; applying $\tau$ once more gives $\Theta(x) + 2\pi = \Theta(x + 1) = \Theta(\tau(\tau(x))) = \Theta(x) + 2c$, forcing $c = \pi$ and $\Theta(\tau(x)) = \Theta(x) + \pi$ for all $x \in \mathbb{R}$. Let $S \in C^1(\mathbb{R})$ be the inverse of $\Theta$ and define $\rho(\theta) = S'(\theta) = 1/\kappa(S(\theta)) > 0$ and $w(\theta) = f(S(\theta))$. Then $\rho \in C^0(\mathbb{R})$ is $2\pi$-periodic with $\int_0^{2\pi}\rho = 1$ and orthogonality $\int_0^{2\pi}\rho(\theta)\cos\theta\,d\theta = \int_0^1 \cos\Theta(x)\,dx = 0$, $\int_0^{2\pi}\rho(\theta)\sin\theta\,d\theta = 0$. Consequently the periodic Green convolution \cite{ref07}, \cite{ref15}
+
+\begin{equation}
+h(\theta) = \frac{1}{2\pi}\int_0^{2\pi} \rho(t)\,(\theta - t)\sin(\theta - t)\,dt \quad \text{(taken on } t \in [\theta, \theta + 2\pi]\text{, i.e., } \frac{1}{2\pi}\int_0^{2\pi} \rho(\theta + u)\,u\sin u\,du\text{)} \tag{19}
+\end{equation}
+
+defines a $2\pi$-periodic $h \in C^2(\mathbb{R})$ satisfying $h(\theta) + h''(\theta) = \rho(\theta) > 0$ for all $\theta \in \mathbb{R}$. Meanwhile, $w'(\theta) = f'(S(\theta))/\kappa(S(\theta)) \in C^1(\mathbb{R})$, so $w \in C^2(\mathbb{R})$ is $\pi$-periodic (from $f \circ \tau = f$ and $S(\theta + \pi) = \tau(S(\theta))$) and satisfies $w''(\theta) + w(\theta) = \kappa(S(\theta))^{-1}(1 + \tau'(S(\theta))) = \rho(\theta) + \rho(\theta + \pi)$ by $(17)$. Thus the $\pi$-periodic $C^2$ difference $\Delta(\theta) = w(\theta) - (h(\theta) + h(\theta + \pi))$ solves the homogeneous equation $\Delta'' + \Delta = 0$. Every solution $\Delta(\theta) = A\cos\theta + B\sin\theta$ is $\pi$-antiperiodic; being also $\pi$-periodic, $\Delta \equiv 0$. Therefore $f(\int_0^\theta (h + h'')) = f(S(\theta)) = w(\theta) = h(\theta) + h(\theta + \pi)$, proving (3).
+
+\end{proof}
+
+\subsection{The open-cone isowidth fiber parameterization and regularity transfer}
+
+Fix a $\pi$-periodic $w \in C^2(\mathbb{R})$ with $w(\theta) + w''(\theta) > 0$ everywhere and $\int_0^\pi w(\theta)\,d\theta = 1$. Following Mellish \cite{ref12}, Fillmore \cite{ref05}, and Martini, Montejano, and Oliveros \cite{ref11}, an \emph{isowidth perturbation} of $w$ (\texttt{Is\allowbreak Isowidth\allowbreak Perturbation}) is a continuous function $\psi : \mathbb{R} \to \mathbb{R}$ satisfying
+
+\begin{equation}
+\begin{aligned}
+&\psi(\theta + \pi) = -\psi(\theta), \qquad \int_0^{2\pi}\psi(\theta)\cos\theta\,d\theta = \int_0^{2\pi}\psi(\theta)\sin\theta\,d\theta = 0,\\
+&|\psi(\theta)| < \frac{1}{2}\bigl(w(\theta) + w''(\theta)\bigr)
+\end{aligned} \quad (\forall \theta \in \mathbb{R}). \tag{20}
+\end{equation}
+
+\begin{theorem}[{Isowidth fiber open-cone bijection, \texttt{isowidth\string_\allowbreak fiber\string_\allowbreak cone\string_\allowbreak bijection}}]
+Let $w \in C^2(\mathbb{R})$ be $\pi$-periodic with $w + w'' > 0$ and $\int_0^\pi w = 1$. For every $\psi$ satisfying $(20)$, there exists a smooth $C^2_+$ body $K$ with $w_K = w$ and $h_K + h_K'' = \frac{1}{2}(w + w'') + \psi$, and $K$ is unique up to Euclidean translation among all $C^2_+$ bodies with radius of curvature $\frac{1}{2}(w + w'') + \psi$. Conversely, for every $C^2_+$ body $K$ with $w_K = w$, the function $\psi_K = (h_K + h_K'') - \frac{1}{2}(w + w'')$ satisfies $(20)$.
+
+\end{theorem}
+
+\begin{proof}
+Given $\psi$ satisfying $(20)$, set $\rho = \frac{1}{2}(w + w'') + \psi$. Then $\rho \in C^0(\mathbb{R})$ is $2\pi$-periodic (since $\psi(\theta + 2\pi) = -\psi(\theta + \pi) = \psi(\theta)$), strictly positive by $|\psi| < \frac{1}{2}(w + w'')$, satisfies $\int_0^{2\pi}\rho = \frac{1}{2}\int_0^{2\pi}(w + w'') = \int_0^\pi w = 1$ (since $\int_0^{2\pi}\psi = 0$ by $\pi$-antiperiodicity and $\int_0^{2\pi} w'' = 0$), and is orthogonal to $\cos\theta$ and $\sin\theta$ (because $w + w''$ is $\pi$-periodic, hence automatically orthogonal to the $\pi$-antiperiodic modes $\cos\theta, \sin\theta$, and $\psi$ is orthogonal by $(20)$). Applying the Green formula $(19)$ yields a $2\pi$-periodic $h \in C^2(\mathbb{R})$ with $h + h'' = \rho > 0$, whose Minkowski body $K$ is $C^2_+$ and smooth with $h_K = h$. Since $\rho(\theta) + \rho(\theta + \pi) = w(\theta) + w''(\theta)$, the $\pi$-periodic difference $w_K - w$ solves $(w_K - w)'' + (w_K - w) = 0$ and hence vanishes, giving $w_K = w$. If $K'$ is another $C^2_+$ body with $h_{K'} + h_{K'}'' = \rho$, then $(h_{K'} - h_K)'' + (h_{K'} - h_K) = 0$, so $h_{K'}(\theta) - h_K(\theta) = v_0\cos\theta + v_1\sin\theta = \langle v, u(\theta) \rangle$ for a vector $v = (v_0, v_1) \in \mathbb{R}^2$, whence $K' = K + v$ by separation of compact convex sets. Conversely, if $K$ is $C^2_+$ with $w_K = w$, then $\psi_K(\theta) = \frac{1}{2}(\rho_K(\theta) - \rho_K(\theta + \pi))$ is continuous, $\pi$-antiperiodic, orthogonal to $\cos\theta, \sin\theta$ (since $\rho_K$ is), and satisfies $|\psi_K(\theta)| < \frac{1}{2}(\rho_K(\theta) + \rho_K(\theta + \pi)) = \frac{1}{2}(w(\theta) + w''(\theta))$ because $\rho_K(\theta) > 0$ and $\rho_K(\theta + \pi) > 0$.
+\end{proof}
+
+\begin{theorem}[{Regularity transfer, local converse, and sharpness, \texttt{roll\allowbreak ing\allowbreak Width\string_\allowbreak regularity\string_\allowbreak transfer}}]
+The regularity correspondence between $\partial K$ and $f$ satisfies:
+
+\begin{enumerate}[leftmargin=2em]
+
+\item For every $C^2_+$ body $K$ with rolling width $f$, if $h_K \in C^{k+2}(\mathbb{R})$ for $k \in \mathbb{N}$ then $f \in C^{k+1}(\mathbb{R})$ (in fact $S, \Theta \in C^{k+1}$, and if $h_K \in C^\infty(\mathbb{R})$ then $f \in C^\infty(\mathbb{R})$).
+
+\item If $(f, \kappa, \tau)$ satisfies the curvature-involution system with $\tau(x) = x + 1/2$ and $f'(x_0) \ne 0$, then for every $k \in \mathbb{N}$, local $C^{k+2}$ regularity of $f$ at $x_0$ forces local $C^{k+1}$ regularity of $\kappa$ at $x_0$.
+
+\item At stationary points ($f' = 0$), the hypothesis $f'(x_0) \ne 0$ cannot be dropped: there exists a $C^2_+$ body $K$ of constant rolling width $f \equiv 1/\pi \in C^\infty(\mathbb{R})$ such that $h_K \notin C^3(\mathbb{R})$.
+
+\end{enumerate}
+
+\end{theorem}
+
+\begin{proof}
+For (1), if $h_K \in C^{k+2}$ then $\rho_K = h_K + h_K'' \in C^k$, so $S(\theta) = \int_0^\theta \rho_K \in C^{k+1}$ with $S' = \rho_K > 0$; by the $C^{k+1}$ inverse function theorem on $\mathbb{R}$, $\Theta = S^{-1} \in C^{k+1}$, and therefore $f = w_K \circ \Theta \in C^{k+1}$ (since $w_K \in C^{k+2} \subset C^{k+1}$). Applying this for all $k \in \mathbb{N}$ gives $C^\infty \to C^\infty$.
+
+For (2), when $\tau(x) = x + 1/2$ we have $\tau' \equiv 1$, so $(17)$ becomes $p'(x) = 2 - f(x)\kappa(x)$ with $p(x) = f'(x)/\kappa(x)$. Near $x_0$ where $f'(x_0) \ne 0$, we also have $p(x_0) = f'(x_0)/\kappa(x_0) \ne 0$, and $p$ solves the non-singular scalar autonomous-coefficient ODE
+
+\begin{equation}
+p'(x) = 2 - \frac{f(x)f'(x)}{p(x)}. \tag{21}
+\end{equation}
+
+We induct on $k$. Since $p \in C^1$ and $p(x_0) \ne 0$, if $f \in C^{k+2}$ at $x_0$ then $ff' \in C^{k+1}$ at $x_0$; bootstrap induction on $j = 0, 1, \dots, k$ in $(21)$ yields $p' \in C^j$ and hence $p \in C^{j+1}$ at $x_0$, culminating in $p \in C^{k+1}$ at $x_0$, and therefore $\kappa = f'/p \in C^{k+1}$ at $x_0$.
+
+For (3), define $\psi(\theta) = \frac{1}{100}\sin(3\theta)\,|\cos(3\theta)|$. Then $\psi$ is continuous, $\pi$-antiperiodic (since $\sin(3\theta + 3\pi) = -\sin(3\theta)$ and $|\cos(3\theta + 3\pi)| = |\cos(3\theta)|$), bounded by $|\psi(\theta)| \le \frac{1}{100} < \frac{1}{2\pi}$, and invariant under the three-fold shift $\theta \mapsto \theta + \frac{2\pi}{3}$, which multiplies $\int_0^{2\pi}\psi(\theta)e^{i\theta}\,d\theta$ by $e^{2\pi i/3} \ne 1$ and therefore forces $\int_0^{2\pi}\psi(\theta)\cos\theta\,d\theta = \int_0^{2\pi}\psi(\theta)\sin\theta\,d\theta = 0$. Applying Theorem~4.2 to $w \equiv \frac{1}{\pi}$ and $\psi$ produces a $C^2_+$ body $K$ of constant rolling width $f \equiv \frac{1}{\pi} \in C^\infty(\mathbb{R})$ satisfying $h_K(\theta) + h_K''(\theta) = \frac{1}{2\pi} + \psi(\theta)$. However, at $\theta = \frac{\pi}{6}$ (where $3\theta = \frac{\pi}{2}$ and $\cos(3\theta)$ changes sign linearly while $\sin(3\theta) = 1$), $\psi$ agrees with $\frac{1}{100}\sin(3\theta)\cos(3\theta)$ on $[0, \frac{\pi}{6}]$ and with $-\frac{1}{100}\sin(3\theta)\cos(3\theta)$ on $[\frac{\pi}{6}, \frac{\pi}{3}]$, giving distinct left and right derivatives $-\frac{3}{100}$ and $+\frac{3}{100}$. Thus $\psi$ is not differentiable at $\frac{\pi}{6}$, so $h_K \notin C^3(\mathbb{R})$.
+
+\end{proof}
+
+\subsection{Central symmetry, antipodal chord law, and half-period breaking}
+
+\begin{theorem}[{Central symmetry and antipodal chord differential system, \texttt{centrally\allowbreak Symmetric\string_\allowbreak iff\string_\allowbreak half\allowbreak Shift\string_\allowbreak and\string_\allowbreak chord\allowbreak Law}}]
+Let $K$ be a $C^2_+$ body with rolling width $f$. There exist $\kappa, \tau$ solving the curvature-involution system such that:
+
+\begin{enumerate}[leftmargin=2em]
+
+\item $K$ is centrally symmetric (that is, $K = 2c - K$ for some $c \in \mathbb{R}^2$) if and only if $\tau(x) = x + 1/2$ for all $x \in \mathbb{R}$.
+
+\item When $K$ is centrally symmetric, both $f$ and $\kappa$ are $1/2$-periodic, and the function $U(x) = f(x)^2 + (f'(x)/\kappa(x))^2$ lies in $C^1(\mathbb{R})$, coincides with the squared antipodal chord length $\|\gamma(\Theta(x + 1/2)) - \gamma(\Theta(x))\|^2$, and satisfies
+
+\end{enumerate}
+
+\begin{equation}
+U'(x) = 4\,\frac{f'(x)}{\kappa(x)}, \qquad \bigl(U'(x)\bigr)^2 = 16\bigl(U(x) - f(x)^2\bigr) \qquad \text{for all } x \in \mathbb{R}. \tag{22}
+\end{equation}
+
+\end{theorem}
+
+\begin{proof}
+Take $(\kappa, \tau)$ from Theorem~4.1. A $C^2_+$ body $K$ is centrally symmetric about $c$ if and only if $h_K(\theta + \pi) = h_K(\theta) - 2\langle c, u(\theta) \rangle$, which by Theorem~4.2 (taking $h + h''$) is equivalent to $\pi$-periodicity of $\rho_K = h_K + h_K''$. Since $\tau(x) - x = S(\Theta(x) + \pi) - S(\Theta(x)) = \int_{\Theta(x)}^{\Theta(x) + \pi} \rho_K(t)\,dt$, if $\rho_K$ is $\pi$-periodic then $\tau(x) - x = \frac{1}{2}\int_0^{2\pi}\rho_K = 1/2$; conversely, if $\tau(x) = x + 1/2$ for all $x$, differentiating gives $\tau' \equiv 1$, hence $\kappa(\tau(x)) = \kappa(x)$ and $\rho_K(\theta + \pi) = \rho_K(\theta)$ for all $\theta$. This proves (1). Under central symmetry, $f(x + 1/2) = f(\tau(x)) = f(x)$, $\kappa(x + 1/2) = \kappa(\tau(x)) = \kappa(x)$, and $p = f'/\kappa \in C^1$ obeys $p' + f\kappa = 2$. Thus $U = f^2 + p^2 \in C^1$ satisfies $U' = 2ff' + 2pp' = 2f(\kappa p) + 2p(2 - f\kappa) = 4p$, whence $(U')^2 = 16p^2 = 16(U - f^2)$. Finally, decomposing the antipodal chord $\gamma(\theta + \pi) - \gamma(\theta) = -w_K(\theta)u(\theta) - w_K'(\theta)u^\perp(\theta)$ in the orthonormal basis $\{u(\theta), u^\perp(\theta)\}$ and substituting $\theta = \Theta(x)$ (with $\Theta(x + 1/2) = \Theta(x) + \pi$ and $w_K'(\Theta(x)) = p(x)$) gives $\|\gamma(\Theta(x + 1/2)) - \gamma(\Theta(x))\|^2 = f(x)^2 + p(x)^2 = U(x)$.
+\end{proof}
+
+We say $f : \mathbb{R} \to \mathbb{R}$ is \emph{piecewise strictly monotone periodic} (\texttt{Is\allowbreak Piecewise\allowbreak Strict\allowbreak ly\allowbreak Mono\allowbreak tone\allowbreak Pe\allowbreak riodic}) if $f$ is $1$-periodic and there exists a finite partition $t_0 < t_1 < \dots < t_m = t_0 + 1$ ($m \ge 1$) such that on each closed subinterval $[t_j, t_{j+1}]$ the restriction of $f$ is either strictly increasing or strictly decreasing. The next theorem gives an explicit smooth two-harmonic counterexample to half-period congruence, quantifying the comment of Gerhard Paseman on \cite{ref14}.
+
+\begin{theorem}[{Asymmetric third harmonic breaking half-periodicity, \texttt{asym\allowbreak metric\string_\allowbreak har\allowbreak monic\string_\allowbreak breaks\string_\allowbreak half\allowbreak Pe\allowbreak ri\allowbreak od}}]
+Let $a > 0$ and $b \ne 0$ satisfy $3a + 8|b| < \frac{1}{2\pi}$, and set
+
+\begin{equation}
+h(\theta) = \frac{1}{2\pi} + a\cos(2\theta) + b\cos(3\theta), \qquad K = \{p \in \mathbb{R}^2 : \forall \theta,\ \langle p, u(\theta) \rangle \le h(\theta)\}. \tag{23}
+\end{equation}
+
+Then $K$ is a smooth, non-centrally-symmetric $C^2_+$ body with $h_K = h$, and its rolling-width function $f$ lies in $C^\infty(\mathbb{R})$, is piecewise strictly monotone periodic, is not $1/2$-periodic, and attains its alternating global maxima $\frac{1}{\pi} + 2a$ and global minima $\frac{1}{\pi} - 2a$ at $0 < x_1 < x_2 < x_3 < 1$ with
+
+\begin{equation}
+x_1 = \frac{1}{4} + \frac{8}{3}b, \qquad x_2 = \frac{1}{2}, \qquad x_3 = \frac{3}{4} - \frac{8}{3}b, \tag{24}
+\end{equation}
+
+being strictly decreasing on $[0, x_1]$ and $[x_2, x_3]$ and strictly increasing on $[x_1, x_2]$ and $[x_3, 1]$.
+
+\end{theorem}
+
+\begin{proof}
+One has $\rho(\theta) = h(\theta) + h''(\theta) = \frac{1}{2\pi} - 3a\cos(2\theta) - 8b\cos(3\theta) \ge \frac{1}{2\pi} - 3a - 8|b| > 0$ and $\int_0^{2\pi}\rho(\theta)\,d\theta = 1$, so $K$ is a smooth $C^2_+$ body with $h_K = h \in C^\infty(\mathbb{R})$. Since $\rho(0) - \rho(\pi) = -16b \ne 0$, $K$ is not centrally symmetric. The directional width strips the odd third harmonic: $w_K(\theta) = h(\theta) + h(\theta + \pi) = \frac{1}{\pi} + 2a\cos(2\theta)$. Meanwhile the arc-length clock evaluates explicitly to
+
+\begin{equation}
+S(\theta) = \int_0^\theta \rho(t)\,dt = \frac{\theta}{2\pi} - \frac{3a}{2}\sin(2\theta) - \frac{8b}{3}\sin(3\theta), \tag{25}
+\end{equation}
+
+giving $S(0) = 0$, $S(\pi/2) = \frac{1}{4} + \frac{8}{3}b = x_1$, $S(\pi) = \frac{1}{2} = x_2$, $S(3\pi/2) = \frac{3}{4} - \frac{8}{3}b = x_3$, and $S(2\pi) = 1$, with $0 < x_1 < x_2 < x_3 < 1$ by strict monotonicity of $S$. Because $\Theta = S^{-1} \in C^\infty(\mathbb{R})$ is strictly increasing and $f(x) = \frac{1}{\pi} + 2a\cos(2\Theta(x))$ with $a > 0$, strict monotonicity of $\cos$ on $[k\pi, (k + 1)\pi]$ yields the four alternating strictly monotone intervals and extreme values $\frac{1}{\pi} \pm 2a$. Finally, if $f$ were $1/2$-periodic then $f(x_1 + 1/2) = f(x_1) = \frac{1}{\pi} - 2a$, forcing $x_1 + 1/2 = x_3$ (the unique global minimum of $f$ in $[1/2, 1]$), which reads $\frac{3}{4} + \frac{8}{3}b = \frac{3}{4} - \frac{8}{3}b$ and contradicts $b \ne 0$.
+
+\end{proof}
+
+\section{Congruence Rigidity Versus Flat-Arc Non-Uniqueness}
+
+\subsection{Congruence rigidity: symmetric and piecewise strictly monotone regimes}
+
+Two planar bodies $K_1, K_2 \subset \mathbb{R}^2$ are \emph{Euclidean congruent} (\texttt{Are\allowbreak Eu\allowbreak clid\allowbreak ean\allowbreak Con\allowbreak gru\allowbreak ent}) if $K_2 = \Phi(K_1)$ for a surjective Euclidean isometry $\Phi : \mathbb{R}^2 \to \mathbb{R}^2$ (including reflections). Two functions $f_1, f_2 : \mathbb{R} \to \mathbb{R}$ have the \emph{same rolling profile} (\texttt{Same\allowbreak Rolling\allowbreak Profile}) if there exists $c \in \mathbb{R}$ such that either $f_2(x) = f_1(x + c)$ for all $x \in \mathbb{R}$ or $f_2(x) = f_1(-x + c)$ for all $x \in \mathbb{R}$. This is the exact equivalence induced by Euclidean congruence: rotating or translating $K$ shifts the base angle $\theta_0$ and hence translates $x$ by a constant $c$, while reflecting $K$ reverses boundary orientation and sends $x \mapsto -x + c$.
+
+The analytical heart of both rigidity theorems is an ODE uniqueness lemma for the curvature-involution system once the involution $\tau$ is known to match.
+
+\begin{lemma}[Curvature uniqueness at fixed $(f, \tau)$]
+If $(f, \kappa_1, \tau)$ and $(f, \kappa_2, \tau)$ both satisfy the curvature-involution system $(16)$--$(17)$ with the same $f$ and the same $\tau$, then $\kappa_1 = \kappa_2$.
+\end{lemma}
+
+\begin{proof}
+Set $p_i(x) = f'(x)/\kappa_i(x) \in C^1(\mathbb{R})$ for $i = 1, 2$, and consider the $1$-periodic $C^1$ difference $\delta(x) = p_1(x) - p_2(x)$. Subtracting the two differential equations $p_i'(x) + f(x)\kappa_i(x) = 1 + \tau'(x)$ cancels $1 + \tau'(x)$ completely:
+
+\begin{equation}
+\delta'(x) = -f(x)\bigl(\kappa_1(x) - \kappa_2(x)\bigr). \tag{26}
+\end{equation}
+
+Since $\delta$ is $1$-periodic and $C^1$, it attains its global maximum at some $x_* \in [0, 1]$ with $\delta'(x_*) = 0$. Because $f(x_*) > 0$, $(26)$ forces $\kappa_1(x_*) = \kappa_2(x_*)$, and therefore $\delta(x_*) = f'(x_*)(1/\kappa_1(x_*) - 1/\kappa_2(x_*)) = 0$. Applying the identical argument at a global minimum $x_{**}$ of $\delta$ gives $\delta(x_{**}) = 0$. Hence $\delta \equiv 0$, so $\delta' \equiv 0$, and dividing $(26)$ by $f(x) > 0$ yields $\kappa_1(x) = \kappa_2(x)$ for all $x \in \mathbb{R}$.
+
+\end{proof}
+
+Once $\kappa_1 = \kappa_2$, the angle profiles $\Theta_i(x) = \theta_{0, i} + \int_0^x \kappa_i(t)\,dt$ differ by a constant rotation angle $\Delta\theta = \theta_{0, 2} - \theta_{0, 1}$, so $\rho_{K_2}(\theta + \Delta\theta) = \rho_{K_1}(\theta)$, and integrating $(h_{K_2}(\cdot + \Delta\theta) - h_{K_1})'' + (h_{K_2}(\cdot + \Delta\theta) - h_{K_1}) = 0$ yields $K_2 = R_{\Delta\theta}(K_1) + v$, giving Euclidean congruence (with an orientation-reversing reflection precomposed when $f_2(x) = f_1(-x + c)$).
+
+\begin{theorem}[{Centrally symmetric congruence rigidity, \texttt{centrally\allowbreak Symmetric\string_\allowbreak roll\allowbreak ing\allowbreak Width\string_\allowbreak con\allowbreak gruent\string_\allowbreak iff}}]
+Let $K_1, K_2$ be centrally symmetric $C^2_+$ bodies with rolling-width functions $f_1, f_2$. Then $f_1$ and $f_2$ have the same rolling profile if and only if $K_1$ and $K_2$ are Euclidean congruent.
+
+\end{theorem}
+
+\begin{proof}
+Every Euclidean isometry $\Phi : \mathbb{R}^2 \to \mathbb{R}^2$ acts on unit outer normals as an orthogonal transformation $O \in O(2)$, sending $u(\theta)$ either to $u(\theta + \varphi)$ (if $\det O = 1$) or to $u(\varphi - \theta)$ (if $\det O = -1$), which preserves $w_K$ and translates or reflects signed arc length, so $f_1$ and $f_2$ satisfy \texttt{Same\allowbreak Rolling\allowbreak Profile}. Conversely, after replacing $K_2$ by its reflection across the horizontal axis if $f_2(x) = f_1(-x + c)$ and shifting the base angle $\theta_{0, 1}$ to absorb $c$, we may assume $f_1 = f_2 = f$. By Theorem~4.4(1), central symmetry of both $K_1$ and $K_2$ forces \emph{both} involutions to equal $\tau_1(x) = \tau_2(x) = x + 1/2$ (even if $f$ has flat arcs or is constant $1/\pi$). Lemma~5.1 yields $\kappa_1 = \kappa_2$, and hence $K_1$ and $K_2$ are Euclidean congruent.
+\end{proof}
+
+\begin{theorem}[{General piecewise strictly monotone congruence rigidity, \texttt{piece\allowbreak wise\allowbreak Strict\allowbreak ly\allowbreak Mono\allowbreak tone\string_\allowbreak roll\allowbreak ing\allowbreak Width\string_\allowbreak con\allowbreak gruent\string_\allowbreak iff}}]
+Let $K_1, K_2$ be arbitrary $C^2_+$ bodies with rolling-width functions $f_1, f_2$, and assume that $f_1$ is piecewise strictly monotone periodic. Then $f_1$ and $f_2$ have the same rolling profile if and only if $K_1$ and $K_2$ are Euclidean congruent.
+
+\end{theorem}
+
+\begin{proof}
+Necessity follows as in Theorem~5.2. For sufficiency, reduce by reflection and phase shift to $f_1 = f_2 = f$, where $f$ is piecewise strictly monotone periodic and admits two curvature-involution solutions $(f, \kappa_1, \tau_1)$ and $(f, \kappa_2, \tau_2)$. By Lemma~5.1, it suffices to prove that any two circle involutions $\tau_1, \tau_2$ satisfying $f \circ \tau_1 = f \circ \tau_2 = f$ are identical.
+
+Because $f$ is piecewise strictly monotone on a finite partition of $[t_0, t_0 + 1]$, it has strictly positive variation and is non-constant; moreover for every $y \in \mathbb{R}$ the level set $L_y = \{x \in [t_0, t_0 + 1) : f(x) = y\}$ has size at most $m$ (at most one point in each half-open subinterval $[t_j, t_{j+1})$). Consequently the continuous orientation-preserving circle lift $\sigma = \tau_1^{-1} \circ \tau_2 : \mathbb{R} \to \mathbb{R}$ satisfies $\sigma(x + 1) = \sigma(x) + 1$ and $f(\sigma(x)) = f(x)$ for all $x \in \mathbb{R}$. For each $x$, the difference $\sigma(x) - x$ takes values in the discrete set of differences of elements of $f^{-1}(\{f(x)\})$; on each open subinterval $(t_j, t_{j+1})$, $f$ is strictly monotone and $\sigma$ is strictly increasing and preserves $f$, so if $\sigma(x) \in (t_k, t_{k+1})$ then $f$ must have the \emph{same} monotonicity direction on $(t_k, t_{k+1})$ as on $(t_j, t_{j+1})$, and in particular if $\sigma$ maps an endpoint to itself then $\sigma(x) = x$ throughout adjacent intervals. To pin a fixed point of $\sigma$, choose $x_{\min} \in [t_0, t_0 + 1)$ attaining $\min f$ and enumerate the non-empty finite set of global minimizers in $[x_{\min}, x_{\min} + 1)$ in strictly increasing order as $q_0 < q_1 < \dots < q_{r - 1}$ ($r \ge 2$ since $\tau_1(q_0) \in (q_0, q_0 + 1)$ is also a global minimizer). Both $\tau_1$ and $\tau_2$ induce strictly cyclically order-preserving fixed-point-free involutions on $\mathbb{Z}/r\mathbb{Z}$. A strictly cyclically order-preserving involution without fixed points on a finite cyclic set $\{0, 1, \dots, r - 1\}$ is \emph{unique}: $r = 2s$ must be even, and every element $j$ must map to $j + s \pmod{2s}$ (because the open cyclic arcs $(j, \tau(j))$ and $(\tau(j), j + r)$ are swapped bijectively by $\tau$ and therefore have the same cardinality $s - 1$). Thus $\tau_1(q_0) = \tau_2(q_0)$, so $\sigma(q_0) = q_0$. Repeating this on the finite set of local extrema (the partition points where monotonicity switches), $\sigma$ preserves cyclic order and fixes $q_0$, hence fixes every consecutive monotonicity-switching partition point $u_0 < u_1 < \dots < u_d = u_0 + 1$, so $\sigma([u_j, u_{j+1}]) = [u_j, u_{j+1}]$. For every $x \in [u_j, u_{j+1}]$, both $x$ and $\sigma(x)$ lie in $[u_j, u_{j+1}]$ where $f$ is injective, and $f(\sigma(x)) = f(x)$ forces $\sigma(x) = x$. Hence $\tau_1 = \tau_2$, Lemma~5.1 gives $\kappa_1 = \kappa_2$, and $K_1, K_2$ are Euclidean congruent.
+
+\end{proof}
+
+Notice that Theorem~5.3 requires no central symmetry of either $K_1$ or $K_2$; for example, every asymmetric two-harmonic body in Theorem~4.5 is uniquely determined up to Euclidean congruence by its rolling width alone among all $C^2_+$ bodies.
+
+\subsection{Localized odd-harmonic deformations on flat arcs}
+
+\begin{theorem}[{Flat-arc non-rigidity continuum, \texttt{flat\allowbreak Arc\string_\allowbreak roll\allowbreak ing\allowbreak Width\string_\allowbreak nonrigidity}}]
+Piecewise strict monotonicity in Theorem~5.3 is sharp:
+
+\begin{enumerate}[leftmargin=2em]
+
+\item Let $K_0$ be any $C^2_+$ body with rolling width $f_0$ that is constant on some non-empty open interval $(a, b)$ ($a < b$). There exist $\delta > 0$ and a family $\{K_t\}_{t \in [0, \delta)}$ of $C^2_+$ bodies with $K_0$ at $t = 0$ such that every $K_t$ has the exact same rolling-width function $f_0$, while $K_{t_1}$ and $K_{t_2}$ are not Euclidean congruent whenever $0 \le t_1 < t_2 < \delta$.
+
+\item There exists an explicit non-constant $C^2_+$ rolling-width function $f_0$ admitting such a pairwise non-congruent continuum $\{K_t\}_{t \in [0, \delta)}$.
+
+\end{enumerate}
+
+\end{theorem}
+
+\begin{proof}
+For (1), shrink $(a, b)$ if necessary so that $0 < \Theta_0(b) - \Theta_0(a) < \pi$, and write $[\alpha, \beta] = [\Theta_0(a), \Theta_0(b)]$, $L = \beta - \alpha \in (0, \pi)$, and $\omega = \pi/L > 1$. On $[0, L]$, consider the explicit three-odd-harmonic trigonometric polynomial
+
+\begin{equation}
+\psi_{\mathrm{loc}}(u) = R(u) + J(u), \qquad J(u) = \omega\bigl(10\cos(\omega u) - 15\cos(3\omega u) + 5\cos(5\omega u)\bigr), \quad R(u) = J''(u). \tag{27}
+\end{equation}
+
+Using $\sin(k\pi) = 0$ and $\cos(k\pi) = -1$ for $k \in \{1, 3, 5\}$, direct evaluation gives $J(0) = J(L) = J'(0) = J'(L) = \psi_{\mathrm{loc}}(0) = \psi_{\mathrm{loc}}(L) = 0$, so extending $\psi_{\mathrm{loc}}$ by $0$ on $[L, \pi]$ and antiperiodically via $\psi(\theta + \pi) = -\psi(\theta)$ produces a continuous $\pi$-antiperiodic function $\psi : \mathbb{R} \to \mathbb{R}$ vanishing identically on $[\beta, \alpha + \pi]$. Moreover:
+
+\begin{itemize}[leftmargin=2em]
+
+\item $\int_\alpha^\beta \psi(\theta)\,d\theta = [J'(u)]_0^L + \int_0^L J(u)\,du = 0$, because each $\int_0^L \cos(k\omega u)\,du = \frac{\sin(k\pi)}{k\omega} = 0$;
+
+\item $\int_0^{2\pi} \psi(\theta)\cos\theta\,d\theta = 2\int_0^L (J''(u) + J(u))\cos(\alpha + u)\,du = 0$ and $\int_0^{2\pi} \psi(\theta)\sin\theta\,d\theta = 0$, obtained immediately by integrating $J''(u)\cos(\alpha + u)$ and $J''(u)\sin(\alpha + u)$ by parts twice and using the vanishing boundary terms $J(0) = J(L) = J'(0) = J'(L) = 0$;
+
+\item $\psi$ is not identically zero: at $u = L/6$ ($\omega u = \pi/6$), $\psi_{\mathrm{loc}}(L/6) = \frac{\sqrt{3}}{2}\omega(5 + 115\omega^2) > 0$, so $\int_0^{2\pi} \psi(\theta)^2\,d\theta > 0$.
+
+\end{itemize}
+
+Set $\rho_0 = h_{K_0} + h_{K_0}''$ and $m_0 = \min_{\theta \in [0, 2\pi]} \rho_0(\theta) > 0$, choose $\delta > 0$ so that $\delta \max_\theta |\psi(\theta)| < m_0$, and for each $t \in [0, \delta)$ apply Theorem~4.2 to $\psi_{K_0} + t\psi$ to obtain a $C^2_+$ body $K_t$ (with $K_0$ at $t = 0$) satisfying $w_{K_t} = w_{K_0}$ and $\rho_{K_t} = \rho_0 + t\psi$. For the arc-length clock $S_t(\theta) = \int_{\theta_0}^\theta \rho_{K_t}(s)\,ds$, the zero-mass property $\int_\alpha^\beta \psi = 0$ and $\psi = 0$ on $[\beta, \alpha + \pi]$ imply $S_t(\theta) = S_0(\theta)$ for \emph{every} $\theta \notin \bigcup_{k \in \mathbb{Z}} (\alpha + k\pi, \beta + k\pi)$, while for $\theta \in (\alpha + k\pi, \beta + k\pi)$ both $S_t(\theta)$ and $S_0(\theta)$ lie in $(a, b) + \mathbb{Z}$ (or $(\tau_0(a), \tau_0(b)) + \mathbb{Z}$) where $f_0$ takes the constant value $c$ and $w_{K_t}(\theta) = w_{K_0}(\theta) = c$. Thus $f_0(S_t(\theta)) = w_{K_t}(\theta)$ for every $\theta \in \mathbb{R}$, so every $K_t$ has exact rolling width $f_0$. To distinguish congruence classes, consider the Euclidean-congruence invariant $\mathcal{I}(K) = \int_0^{2\pi} \rho_K(\theta)^2\,d\theta$:
+
+\begin{equation}
+\mathcal{I}(K_t) = \int_0^{2\pi} \rho_0^2 + 2t\int_0^{2\pi} \rho_0\psi + t^2\int_0^{2\pi} \psi^2. \tag{28}
+\end{equation}
+
+Because $\int_0^{2\pi} \psi^2 > 0$, this non-degenerate quadratic in $t$ is strictly monotone on $[0, \delta)$ after shrinking $\delta$ (specifically, when $\int_0^{2\pi}\rho_0\psi \ge 0$ it is strictly increasing on $[0, \delta)$ for every $\delta$, and when $\int_0^{2\pi}\rho_0\psi < 0$ we either reverse the sign $\psi \mapsto -\psi$ so the linear term is positive or restrict to $0 < \delta < -2(\int\rho_0\psi)/(\int\psi^2)$). Hence $\mathcal{I}(K_{t_1}) \ne \mathcal{I}(K_{t_2})$ for $t_1 \ne t_2$, preventing Euclidean congruence.
+
+For (2), take the $\pi$-periodic $C^2$ bump width $w_0(\theta) = c_0 + \varepsilon\max(\cos(2\theta), 0)^4$, where $\max(s, 0)^4 \in C^2(\mathbb{R})$ (since $\frac{d}{ds}\max(s, 0)^{n+2} = (n + 2)\max(s, 0)^{n+1}$), $\varepsilon > 0$ is small enough that $w_0 + w_0'' > 0$, and $c_0 > 0$ adjusts $\int_0^\pi w_0(\theta)\,d\theta = 1$. Then $w_0(\theta) = c_0$ throughout $[\pi/4, 3\pi/4]$ (producing a non-degenerate flat interval where $f_0(x) = c_0$), while $w_0(0) = c_0 + \varepsilon > c_0 = w_0(\pi/2)$ (so $f_0$ is non-constant). Applying (1) to the centrally symmetric body $K_0$ with $h_{K_0} = \frac{1}{2}w_0$ yields the desired continuum.
+
+\end{proof}
+
+\section{Sharp Global Inequalities and the $L^p$ Phase Transition}
+
+\subsection{Sharp range, fourfold multiplicity, and needle sharpness}
+
+\begin{theorem}[{Sharp range, multiplicity, and needle sharpness, \texttt{roll\allowbreak ing\allowbreak Width\string_\allowbreak range\string_\allowbreak and\string_\allowbreak multi\allowbreak plicity}}]
+For every rolling-width function $f : \mathbb{R} \to \mathbb{R}$, set $m_f = \inf_\mathbb{R} f$ and $M_f = \sup_\mathbb{R} f$. Then:
+
+\begin{enumerate}[leftmargin=2em]
+
+\item $m_f$ and $M_f$ are attained on $[0, 1]$ and satisfy $0 < m_f \le \frac{1}{\pi} \le M_f < \frac{1}{2}$, with $m_f = \frac{1}{\pi}$ if and only if $f \equiv \frac{1}{\pi}$, and $M_f = \frac{1}{\pi}$ if and only if $f \equiv \frac{1}{\pi}$.
+
+\item Every $y \in [m_f, M_f]$ admits at least two preimages $0 \le x_1 < x_2 < 1$ with $f(x_i) = y$, and every $y \in (m_f, M_f)$ admits at least four distinct preimages $0 \le x_1 < x_2 < x_3 < x_4 < 1$ with $f(x_i) = y$.
+
+\item For every $\varepsilon > 0$, there exists a centrally symmetric $C^2_+$ body $K$ with $h_K \in C^\infty(\mathbb{R})$ and rolling width $f \in C^\infty(\mathbb{R})$ simultaneously satisfying $m_f < \varepsilon$, $M_f > \frac{1}{2} - \varepsilon$, and $\int_0^1 f(x)\,dx < \varepsilon$.
+
+\end{enumerate}
+
+\end{theorem}
+
+\begin{proof}
+Represent $f(x) = \mathcal{W}_\Theta(\Theta(x))$ via Theorem~3.1. Continuity and $1$-periodicity give attainment of $m_f$ and $M_f$ on $[0, 1]$ and positivity $m_f > 0$ (since $|\sin(\Theta(y) - \Theta(x))|$ is continuous, non-negative, and not identically zero). By Fubini's theorem and $\int_0^{2\pi} |\sin t|\,dt = 4$, the uniform angular average of $\mathcal{W}_\Theta$ is $\frac{1}{2\pi}\int_0^{2\pi} \mathcal{W}_\Theta(\theta)\,d\theta = \frac{1}{\pi}$ (Barbier's theorem \cite{ref01}), forcing $m_f \le \frac{1}{\pi} \le M_f$ with equality at either end if and only if $\mathcal{W}_\Theta \equiv \frac{1}{\pi}$, that is, $f \equiv \frac{1}{\pi}$. If $M_f \ge \frac{1}{2}$, choosing $x_*$ with $f(x_*) \ge \frac{1}{2}$ yields $\int_0^1 (1 - |\sin(\Theta(y) - \Theta(x_*))|)\,dy \le 0$, forcing $|\sin(\Theta(y) - \Theta(x_*))| = 1$ for all $y \in [0, 1]$, impossible since $\Theta$ is continuous and increases by $2\pi$. Thus $M_f < \frac{1}{2}$.
+
+For (2), define the continuous antipodal involution $\tau(x) = \Theta^{-1}(\Theta(x) + \pi)$, so $x < \tau(x) < x + 1$, $\tau(\tau(x)) = x + 1$, and $f(\tau(x)) = f(x)$ by $\pi$-periodicity of $\mathcal{W}_\Theta$. For any $y \in [m_f, M_f]$, pick $z_1 \in [0, 1)$ with $f(z_1) = y$; then $z_2 = \tau(z_1) - \lfloor \tau(z_1) \rfloor \in [0, 1)$ satisfies $z_2 \ne z_1$ and $f(z_2) = y$, giving at least two preimages. For $y \in (m_f, M_f)$, pick $x_{\min}$ with $f(x_{\min}) = m_f$ and set $x_{\min}' = \tau(x_{\min}) \in (x_{\min}, x_{\min} + 1)$. Since $M_f > y > m_f$, there is $x_{\max} \in (x_{\min}, x_{\min} + 1)$ with $f(x_{\max}) = M_f$; replacing $(x_{\max}, \tau(x_{\max}))$ if needed, $x_{\max} \in (x_{\min}, x_{\min}')$ and $x_{\max}' = \tau(x_{\max}) \in (x_{\min}', x_{\min} + 1)$ satisfy $x_{\min} < x_{\max} < x_{\min}' < x_{\max}' < x_{\min} + 1$ with alternating values $m_f < M_f > m_f < M_f > m_f$. The intermediate value theorem gives one root of $f(x) = y$ in each of the four disjoint open intervals $(x_{\min}, x_{\max})$, $(x_{\max}, x_{\min}')$, $(x_{\min}', x_{\max}')$, $(x_{\max}', x_{\min} + 1)$, whose reductions modulo $1$ yield four distinct points in $[0, 1)$.
+
+For (3), consider the centrally symmetric $C^\infty$ curvature density $\rho_{M, \eta}(\theta) = Z^{-1}(\eta + \cos^{2M}\theta)$ with small $\eta > 0$ and large $M \in \mathbb{N}$, where $Z = \int_0^{2\pi}(\eta + \cos^{2M}\theta)\,d\theta = 2\pi\eta + 4\int_0^{\pi/2}\cos^{2M}\theta\,d\theta$. Choosing a tiny window $\delta \in (0, \min(\varepsilon/4, \pi/4))$, taking $M$ large enough that $\cos^{2M}\theta$ concentrates almost all its mass in $[-\delta, \delta] \cup [\pi - \delta, \pi + \delta]$ (using the Wallis lower bound $\int_0^{\pi/2}\cos^{2M}\theta\,d\theta \ge \frac{\pi}{4\sqrt{2M + 1}}$ against the geometric decay $(\cos\delta)^{2M}$ on $[\delta, \pi/2]$), and tuning $\eta = \frac{\delta}{\pi}\int_0^{\pi/2}\cos^{2M}\theta\,d\theta > 0$ puts more than $1 - \frac{3}{2}\delta$ of the perimeter on the two nearly flat sides $|\theta| < \delta$ and $|\theta - \pi| < \delta$ while keeping $\rho_{M, \eta} > 0$ and $C^\infty$. Then $w(0) = \frac{1}{2}\int_0^{2\pi}\rho_{M, \eta}(t)|\sin t|\,dt < 2\delta < \varepsilon$, $w(\pi/2) = \frac{1}{2}\int_0^{2\pi}\rho_{M, \eta}(t)|\cos t|\,dt > \frac{1}{2}\cos\delta\,(1 - \frac{3}{2}\delta) > \frac{1}{2} - \varepsilon$, and $\int_0^1 f(x)\,dx = \int_0^{2\pi} w(\theta)\rho_{M, \eta}(\theta)\,d\theta < \varepsilon$ because $w(\theta)$ is small throughout the concentration windows $|\theta|, |\theta - \pi| < \delta$ and $\rho_{M, \eta}$ has tiny mass outside those windows.
+
+\end{proof}
+
+\subsection{Universal moment identity, mixed area, and directional-width separation}
+
+\begin{theorem}[{Universal $C^1$ moment identity, \texttt{roll\allowbreak ing\allowbreak Width\string_\allowbreak universal\string_\allowbreak moment\string_\allowbreak identity}}]
+For every $C^2_+$ body $K$ with rolling width $f$ and every $\Phi \in C^1(\mathbb{R})$,
+
+\begin{equation}
+\int_0^1 \Phi(f(x))\,dx = \frac{1}{2}\int_0^{2\pi} \Bigl(\Phi(w_K(\theta))\,w_K(\theta) - \Phi'(w_K(\theta))\,\bigl(w_K'(\theta)\bigr)^2\Bigr)\,d\theta. \tag{29}
+\end{equation}
+
+\end{theorem}
+
+\begin{proof}
+The substitution $x = S(\theta)$ with $dx = \rho_K(\theta)\,d\theta$ transforms $\int_0^1 \Phi(f(x))\,dx$ into the angular integral $\int_0^{2\pi} \Phi(w_K(\theta))\rho_K(\theta)\,d\theta$. Since $w_K$ is $\pi$-periodic, shifting $\theta \mapsto \theta + \pi$ and averaging with the original integral replaces $\rho_K(\theta)$ by the even part $\frac{1}{2}(\rho_K(\theta) + \rho_K(\theta + \pi)) = \frac{1}{2}(w_K(\theta) + w_K''(\theta))$, eliminating the odd-harmonic perturbation $\psi_K$. One integration by parts on the $2\pi$-periodic product $\Phi(w_K(\theta))w_K''(\theta)$ then produces $-\int_0^{2\pi}\Phi'(w_K(\theta))w_K'(\theta)^2\,d\theta$ with cancelling boundary values at $0$ and $2\pi$, giving $(29)$.
+\end{proof}
+
+In particular, every integral moment $\int_0^1 \Phi(f(x))\,dx$ depends \emph{only} on the directional width $w_K$ and is invariant across the entire isowidth cone of Theorem~4.2. Define the \emph{central symmetrization} (difference body scaled by $1/2$) $\mathrm{sym}(K) = \frac{1}{2}(K - K) = \{\frac{1}{2}(p - q) : p, q \in K\}$ (\texttt{central\allowbreak Symmetrization}), whose support function is $\frac{1}{2}w_K$, and let $\mathrm{Area}(E)$ denote two-dimensional Lebesgue measure (\texttt{planar\allowbreak Area}).
+
+\begin{theorem}[{Mixed-area identity, Wirtinger deficit, and sharp mean bound, \texttt{roll\allowbreak ing\allowbreak Width\string_\allowbreak mean\string_\allowbreak area\string_\allowbreak inequality}}]
+For every $C^2_+$ body $K$ with rolling width $f$:
+
+\begin{equation}
+\begin{aligned}
+4\,\mathrm{Area}(K) &\le 4\,\mathrm{Area}\bigl(\mathrm{sym}(K)\bigr) = \int_0^1 f(x)\,dx = \frac{1}{2}\int_0^{2\pi}\bigl(w_K(\theta)^2 - w_K'(\theta)^2\bigr)\,d\theta\\
+&\le \frac{1}{\pi} - \frac{3}{2}\int_0^{2\pi}\Bigl(w_K(\theta) - \frac{1}{\pi}\Bigr)^2 d\theta \le \frac{1}{\pi},
+\end{aligned} \tag{30}
+\end{equation}
+
+with $4\,\mathrm{Area}(K) = \int_0^1 f(x)\,dx$ if and only if $K$ is centrally symmetric, and $\int_0^1 f(x)\,dx = \frac{1}{\pi}$ if and only if $f \equiv \frac{1}{\pi}$. Moreover, for every rolling-width function $f$ (without assuming $C^2_+$ regularity), $\int_0^1 f(x)\,dx \le \frac{1}{\pi}$, with equality if and only if $f \equiv \frac{1}{\pi}$.
+
+\end{theorem}
+
+\begin{proof}
+Taking $\Phi(t) = t$ in $(29)$ yields $\int_0^1 f(x)\,dx = \frac{1}{2}\int_0^{2\pi}(w_K^2 - (w_K')^2)\,d\theta$. By Blaschke's support-function area formula \cite{ref03}, \cite{ref07}, \cite{ref15}, $\mathrm{Area}(K) = \frac{1}{2}\int_0^{2\pi}(h_K^2 - (h_K')^2)\,d\theta$ (proved via polar/support-sector integration and Tonelli's theorem). Applying this to $\mathrm{sym}(K)$, which has support function $h_{\mathrm{sym}(K)} = \frac{1}{2}w_K$, gives $4\,\mathrm{Area}(\mathrm{sym}(K)) = \frac{1}{2}\int_0^{2\pi}(w_K^2 - (w_K')^2)\,d\theta = \int_0^1 f(x)\,dx$. Decomposing $h_K = \frac{1}{2}w_K + h_{\mathrm{odd}}$ where $h_{\mathrm{odd}}(\theta) = \frac{1}{2}(h_K(\theta) - h_K(\theta + \pi))$ is $\pi$-antiperiodic, one gets
+
+\[
+\int_0^1 f(x)\,dx - 4\,\mathrm{Area}(K) = -2\int_0^{2\pi}\bigl(h_{\mathrm{odd}}(\theta)^2 - h_{\mathrm{odd}}'(\theta)^2\bigr)\,d\theta = 2\int_0^{2\pi}\bigl(h_{\mathrm{odd}}'(\theta)^2 - h_{\mathrm{odd}}(\theta)^2\bigr)\,d\theta \ge 0
+\]
+
+by Wirtinger's inequality on $\pi$-antiperiodic functions \cite{ref07} (equivalently the Brunn-Minkowski inequality for $\frac{1}{2}(K + (-K))$ \cite{ref13}, \cite{ref15}), with equality if and only if $h_{\mathrm{odd}}(\theta) = c_0\cos\theta + c_1\sin\theta$, which holds if and only if $K$ is centrally symmetric about $(c_0, c_1)$. Similarly, $g(\theta) = w_K(\theta) - \frac{1}{\pi}$ is $\pi$-periodic with $\int_0^{2\pi} g(\theta)\,d\theta = 0$ (by Barbier's identity $\int_0^{2\pi} w_K = 2$), so $g(2^{-1}\varphi)$ has period $2\pi$ and mean zero; applying Wirtinger's inequality with first non-zero frequency $2$ gives $\int_0^{2\pi} g'(\theta)^2\,d\theta \ge 4\int_0^{2\pi} g(\theta)^2\,d\theta$, and hence
+
+\[
+\frac{1}{2}\int_0^{2\pi}\bigl(w_K^2 - (w_K')^2\bigr)\,d\theta = \frac{1}{\pi} + \frac{1}{2}\int_0^{2\pi}\bigl(g^2 - (g')^2\bigr)\,d\theta \le \frac{1}{\pi} - \frac{3}{2}\int_0^{2\pi} g^2\,d\theta \le \frac{1}{\pi},
+\]
+
+with equality if and only if $g \equiv 0$, i.e., $f \equiv \frac{1}{\pi}$.
+
+For a general (non-$C^2_+$) rolling-width function $f(x) = \mathcal{W}_\Theta(\Theta(x))$, use the uniformly convergent Fourier cosine expansion of $|\sin t|$ \cite{ref07}:
+
+\begin{equation}
+|\sin t| = \frac{2}{\pi} - \frac{4}{\pi}\sum_{k = 1}^\infty \frac{\cos(2kt)}{4k^2 - 1}, \qquad t \in \mathbb{R} \tag{31}
+\end{equation}
+
+(verified elementarily by telescoping partial fractions $\frac{2}{4k^2 - 1} = \frac{1}{2k - 1} - \frac{1}{2k + 1}$, Abel summation, and the arctangent integral $\int_0^1 \frac{du}{1 + u^2} = \frac{\pi}{4}$). Substituting $t = \Theta(y) - \Theta(x)$, integrating over $(x, y) \in [0, 1]^2$, and applying $\cos(2k(\alpha - \beta)) = \cos(2k\alpha)\cos(2k\beta) + \sin(2k\alpha)\sin(2k\beta)$ gives the exact negative-definite double-integral expansion
+
+\begin{equation}
+\int_0^1 f(x)\,dx = \frac{1}{\pi} - \frac{2}{\pi}\sum_{k = 1}^\infty \frac{C_k^2 + S_k^2}{4k^2 - 1} \le \frac{1}{\pi}, \qquad C_k = \int_0^1 \cos(2k\Theta(x))\,dx, \quad S_k = \int_0^1 \sin(2k\Theta(x))\,dx. \tag{32}
+\end{equation}
+
+Equality holds if and only if $C_k = S_k = 0$ for every $k \ge 1$, in which case substituting back into $(31)$ yields $\mathcal{W}_\Theta(\theta) = \frac{1}{\pi} - \frac{2}{\pi}\sum_{k = 1}^\infty \frac{C_k\cos 2k\theta + S_k\sin 2k\theta}{4k^2 - 1} = \frac{1}{\pi}$ for all $\theta$, so $f \equiv \frac{1}{\pi}$.
+
+\end{proof}
+
+Notice a classical highlight of Theorem~6.3: every unit-perimeter constant-width body such as the Reuleaux triangle achieves the circle's maximum rolling mean $\int_0^1 f = \frac{1}{\pi}$ because its central symmetrization is the disk of radius $1/(2\pi)$, even though $4\,\mathrm{Area}(K_R) = \frac{2(\pi - \sqrt{3})}{\pi^2} < \frac{1}{\pi}$ by the Blaschke-Lebesgue theorem \cite{ref02}, \cite{ref11}. Combining Theorem~6.3 with Barbier's identity cleanly separates rolling-width functions from directional-width functions.
+
+\begin{theorem}[{Directional width is never a rolling width except for constant width, \texttt{directional\allowbreak Width\string_\allowbreak not\string_\allowbreak roll\allowbreak ing\allowbreak Width}}]
+For every compact strictly convex unit-perimeter body $K \subset \mathbb{R}^2$, one has $\int_0^1 w_K(2\pi x)\,dx = \frac{1}{\pi}$, and the rescaled directional width $x \mapsto w_K(2\pi x)$ is a rolling-width function if and only if $w_K(\theta) = \frac{1}{\pi}$ for all $\theta \in \mathbb{R}$.
+
+\end{theorem}
+
+\begin{proof}
+Applying Theorem~3.2 gives $w_K(\theta) = \mathcal{W}_\Theta(\theta)$ for a corner angle profile $\Theta$, and Tonelli's theorem gives $\int_0^1 w_K(2\pi x)\,dx = \frac{1}{2}\int_0^1 \bigl(\int_0^1 |\sin(\Theta(y) - 2\pi x)|\,dx\bigr)\,dy = \frac{1}{2}\cdot \frac{2}{\pi} = \frac{1}{\pi}$. If $g(x) = w_K(2\pi x)$ is a rolling-width function, Theorem~6.3 forces $g \equiv \frac{1}{\pi}$ and hence $w_K \equiv \frac{1}{\pi}$; conversely, if $w_K \equiv \frac{1}{\pi}$, then $g \equiv \frac{1}{\pi}$ is the rolling width of the circle by Theorem~2.4.
+\end{proof}
+
+\subsection{Harmonic Fisher identity and global $L^p$ bounds on $(-\infty, 2]$}
+
+\begin{theorem}[{Harmonic Fisher identity, logarithmic mean, and sharp global $L^p$ bounds, \texttt{roll\allowbreak ing\allowbreak Width\string_\allowbreak har\allowbreak monic\string_\allowbreak log\string_\allowbreak and\string_\allowbreak Lp\string_\allowbreak bounds}}]
+For every $C^2_+$ body $K$ with rolling width $f$:
+
+\begin{enumerate}[leftmargin=2em]
+
+\item \textup{Harmonic mean:} $\int_0^1 f(x)^{-1}\,dx = \pi + \frac{1}{2}\int_0^{2\pi}\bigl(\frac{w_K'(\theta)}{w_K(\theta)}\bigr)^2 d\theta \ge \pi$.
+
+\item \textup{Logarithmic mean:} $\int_0^1 \log f(x)\,dx \le -\log\pi$.
+
+\item \textup{Negative moments:} for every $p < 0$, $\int_0^1 f(x)^p\,dx \ge \pi^{-p}$.
+
+\item \textup{Positive moments up to $L^2$:} for every $p \in (0, 2]$, $\int_0^1 f(x)^p\,dx \le \pi^{-p}$.
+
+\end{enumerate}
+
+In each of $(1)$--$(4)$, equality holds if and only if $f(x) = \frac{1}{\pi}$ for all $x \in \mathbb{R}$.
+
+\end{theorem}
+
+\begin{proof}
+Set $w = w_K > 0$. Applying Theorem~6.2 to a smooth modification of $\Phi(t) = t^{-1}$ agreeing with $t^{-1}$ on $[\min w, \infty)$ (where $\Phi'(t) = -t^{-2}$) gives
+
+\begin{equation}
+\int_0^1 f(x)^{-1}\,dx = \frac{1}{2}\int_0^{2\pi}\left(1 + \frac{w'(\theta)^2}{w(\theta)^2}\right)d\theta = \pi + \frac{1}{2}\int_0^{2\pi}\left(\frac{w'(\theta)}{w(\theta)}\right)^2 d\theta \ge \pi, \tag{33}
+\end{equation}
+
+with equality if and only if $w' \equiv 0$, which by $\int_0^{2\pi} w = 2$ means $w \equiv \frac{1}{\pi}$ and $f \equiv \frac{1}{\pi}$. For (2) and (3), use Theorem~6.3 ($\int_0^1 \pi f \le 1$) and the strict concavity/convexity inequalities $\log t \le t - 1$ ($t > 0$, equality only at $t = 1$) and $t^p \ge 1 + p(t - 1)$ ($p < 0$, $t > 0$, equality only at $t = 1$) applied pointwise to $t = \pi f(x) > 0$: integrating over $[0, 1]$ yields $\int_0^1 \log(\pi f) \le \int_0^1 (\pi f - 1) \le 0$ and $\int_0^1 (\pi f)^p \ge 1 + p(\int_0^1 \pi f - 1) \ge 1$ (since $p < 0$), with equality forcing $\pi f(x) = 1$ everywhere by continuity.
+
+For (4), by strict concavity of $s \mapsto s^{p/2}$ when $0 < p < 2$ (yielding $(\pi f)^p \le 1 + \frac{p}{2}((\pi f)^2 - 1)$ with equality only at $\pi f = 1$), it suffices to establish the critical endpoint $p = 2$:
+
+\begin{equation}
+\int_0^1 f(x)^2\,dx \le \frac{1}{\pi^2}, \qquad \text{with equality if and only if } f \equiv \frac{1}{\pi}. \tag{34}
+\end{equation}
+
+Applying Theorem~6.2 with $\Phi(t) = t^2$ and using $\pi$-periodicity of $w$ gives
+
+\begin{equation}
+\int_0^1 f(x)^2\,dx = \int_0^\pi \bigl(w(\theta)^3 - 2w(\theta)w'(\theta)^2\bigr)\,d\theta. \tag{35}
+\end{equation}
+
+Write $w(\theta) = \frac{1}{\pi} + u(\theta)$ where $u$ is $\pi$-periodic with $\int_0^\pi u = 0$, $\int_0^\pi (u')^2 \ge 4\int_0^\pi u^2$, and set $m_w = \min_{\theta \in [0, \pi]} w(\theta) \in (0, \frac{1}{\pi}]$. We split into two complementary global regimes at $m_w = \frac{1}{7}$:
+
+\begin{itemize}[leftmargin=2em]
+
+\item \emph{Moderate-oscillation regime ($m_w \ge \frac{1}{7}$).} Expanding $w^3 = \frac{1}{\pi^3} + \frac{3}{\pi^2}u + \frac{3}{\pi}u^2 + u^3$ and replacing $\frac{1}{\pi}u^2 + u^3 = (\frac{2}{\pi} + w)u^2 - \frac{2}{\pi}u^2$ gives
+
+\[
+\int_0^1 f^2 - \frac{1}{\pi^2} = \int_0^\pi \left(\Bigl(\frac{2}{\pi} + w(\theta)\Bigr)u(\theta)^2 - 2w(\theta)u'(\theta)^2\right)d\theta.
+\]
+
+Using $w(\theta) < \frac{1}{2}$ (Theorem~6.1), $w(\theta) \ge m_w \ge \frac{1}{7}$, and Wirtinger's inequality $\int_0^\pi (u')^2 \ge 4\int_0^\pi u^2$, together with $\pi > 3.14$ (so $\frac{2}{\pi} + \frac{1}{2} < 1.137 < \frac{8}{7}$), we obtain $\int_0^1 f^2 - \frac{1}{\pi^2} \le -\bigl(\frac{8}{7} - \frac{2}{\pi} - \frac{1}{2}\bigr)\int_0^\pi u^2 \le 0$, with strict inequality whenever $u \not\equiv 0$.
+
+\item \emph{Deep-trough regime ($m_w < \frac{1}{7}$).} Set $g(\theta) = w(\theta)^{3/2} \in C^1(\mathbb{R})$, so $g^2 = w^3$ and $g'(\theta)^2 = \frac{9}{4}w(\theta)w'(\theta)^2$. Substituting $2w(w')^2 = \frac{8}{9}(g')^2$ into $(35)$ gives
+
+\end{itemize}
+
+\begin{equation}
+\int_0^1 f^2 = \int_0^\pi \left(g(\theta)^2 - \frac{8}{9}g'(\theta)^2\right)d\theta. \tag{36}
+\end{equation}
+
+Write $\bar{g} = \frac{1}{\pi}\int_0^\pi g(\theta)\,d\theta$. By Wirtinger's inequality $\int_0^\pi (g')^2 \ge 4\int_0^\pi (g - \bar{g})^2$, one has $\int_0^1 f^2 \le \pi\bar{g}^2 - \frac{23}{9}\int_0^\pi (g - \bar{g})^2$, while by Cauchy-Schwarz and $w < \frac{1}{2}$, $\bar{g} = \frac{1}{\pi}\int_0^\pi w^{3/2} < \frac{1}{\pi\sqrt{2}}\int_0^\pi w = \frac{1}{\pi\sqrt{2}}$. If $\bar{g} \le \frac{1}{\pi^{3/2}}$ then $\pi\bar{g}^2 \le \frac{1}{\pi^2}$ immediately (and strictly, since $m_w < \frac{1}{7} < \frac{1}{\pi}$ forces $g$ non-constant). If $\bar{g} > \frac{1}{\pi^{3/2}}$, shift the basepoint $\theta_*$ with $g(\theta_*) = m_w^{3/2}$ and use the fundamental-theorem-of-calculus oscillation bound $(\max g - m_w^{3/2})^2 \le \frac{\pi}{2}\int_0^\pi (g')^2$: since $\max g \ge \bar{g} > \pi^{-3/2}$ and $m_w < \frac{1}{7}$, elementary arithmetic with $\pi < 3.1416$ yields $\pi\bar{g}^2 - \frac{8}{9}\cdot \frac{2}{\pi}(\bar{g} - 7^{-3/2})^2 < \frac{1}{\pi^2}$ throughout $\bar{g} \in (\pi^{-3/2}, (\pi\sqrt{2})^{-1})$ (in fact using $\int_0^\pi g^2 = \pi\bar{g}^2 + \int_0^\pi (g - \bar{g})^2$ and splitting $\frac{8}{9}\int_0^\pi (g')^2 = \frac{1}{4}\int_0^\pi (g')^2 + \frac{23}{36}\int_0^\pi (g')^2 \ge \int_0^\pi (g - \bar{g})^2 + \frac{23}{18\pi}(\bar{g} - 7^{-3/2})^2$). Thus $\int_0^1 f^2 < \frac{1}{\pi^2}$ strictly whenever $m_w < \frac{1}{7}$, completing the proof of $(34)$ and Theorem~6.5.
+
+\end{proof}
+
+\subsection{Sharp local threshold $p = 7$ and global subcritical breaking at $p = 13/2$}
+
+For general $p > 0$, Theorem~6.2 with $\Phi(t) = t^p$ yields
+
+\begin{equation}
+\int_0^1 f(x)^p\,dx = \frac{1}{2}\int_0^{2\pi} \Bigl(w_K(\theta)^{p + 1} - p\,w_K(\theta)^{p - 1}w_K'(\theta)^2\Bigr)\,d\theta. \tag{37}
+\end{equation}
+
+Expanding $w_K = \frac{1}{\pi} + u$ to second order gives $\frac{1}{2}\pi^{1 - p}\int_0^{2\pi}\bigl(\frac{p(p + 1)}{2}u^2 - p(u')^2\bigr)\,d\theta$. Since the lowest non-constant $\pi$-periodic Fourier frequency is $k = 2$ (where $(u')^2 = 4u^2$), the second-variation multiplier is $\frac{p(p + 1)}{2} - 4p = \frac{p(p - 7)}{2}$, switching sign strictly at $p = 7$.
+
+\begin{theorem}[{Sharp local $L^p$ phase transition at $p = 7$, \texttt{roll\allowbreak ing\allowbreak Width\string_\allowbreak Lp\string_\allowbreak local\string_\allowbreak threshold\string_\allowbreak seven}}]
+The exponent $p = 7$ is the exact local $C^0$-width stability threshold of constant-width curves:
+
+\begin{enumerate}[leftmargin=2em]
+
+\item For every $p \in (0, 7)$, there exists $\delta > 0$ such that every $C^2_+$ body $K$ with rolling width $f$ satisfying $\sup_\theta |w_K(\theta) - \frac{1}{\pi}| \le \delta$ obeys
+
+\begin{equation}
+\int_0^1 f(x)^p\,dx \le \frac{1}{\pi^p} - \frac{p(7 - p)}{8}\,\pi^{1 - p}\int_0^{2\pi}\Bigl(w_K(\theta) - \frac{1}{\pi}\Bigr)^2 d\theta. \tag{38}
+\end{equation}
+
+\item For every $p > 7$, there exists $\varepsilon_0 > 0$ such that for every $\varepsilon \in (0, \varepsilon_0)$, the second-harmonic support function $h_\varepsilon(\theta) = \frac{1}{2\pi}(1 + \varepsilon\cos 2\theta)$ defines a centrally symmetric $C^\infty$ $C^2_+$ body whose rolling width $f_\varepsilon \in C^\infty(\mathbb{R})$ satisfies $\int_0^1 f_\varepsilon(x)^p\,dx > \pi^{-p}$.
+
+\end{enumerate}
+
+\end{theorem}
+
+\begin{proof}
+Set $s(\theta) = \pi w_K(\theta) - 1 = \pi u(\theta)$, so $\int_0^{2\pi} s = 0$ and $\int_0^{2\pi}(s')^2 \ge 4\int_0^{2\pi} s^2$. By Taylor's theorem on $|s| \le 1/2$, there exists $C_p > 0$ such that $|(1 + s)^{p+1} - (1 + (p + 1)s + \frac{p(p + 1)}{2}s^2)| \le C_p |s|^3$ and $|(1 + s)^{p-1} - 1| \le C_p |s|$. For (1), whenever $|s(\theta)| \le \eta \le 1/2$, substituting into $(37)$ gives
+
+\[
+\pi^p \int_0^1 f^p - 1 \le \frac{1}{2\pi}\int_0^{2\pi}\left(\Bigl(\frac{p(p + 1)}{2} + C_p\eta\Bigr)s^2 - p(1 - C_p\eta)(s')^2\right)d\theta.
+\]
+
+Choosing $\eta = \min\bigl(\frac{1}{4}, \frac{p(7 - p)}{4 C_p(4p + 1)}\bigr) > 0$ and $\delta = \eta/\pi$ leaves the coefficient of $(s')^2$ strictly negative and yields, via $\int_0^{2\pi}(s')^2 \ge 4\int_0^{2\pi} s^2$, the upper bound $-\frac{p(7 - p)}{8\pi}\int_0^{2\pi} s^2 = -\frac{p(7 - p)}{8}\pi\int_0^{2\pi} u^2$; dividing by $\pi^p$ establishes $(38)$. For (2), take $p > 7$ and $h_\varepsilon(\theta) = \frac{1}{2\pi}(1 + \varepsilon\cos 2\theta)$ with $0 < \varepsilon < \varepsilon_0 = \min\bigl(\frac{1}{4}, \frac{p(p - 7)}{8 C_p(4p + 1)}\bigr)$. Since $1 - 3\varepsilon > 1/4 > 0$, $K_\varepsilon$ is a centrally symmetric $C^\infty$ $C^2_+$ body with $s(\theta) = \varepsilon\cos 2\theta$, $\int_0^{2\pi} s^2 = \pi\varepsilon^2$, and $\int_0^{2\pi}(s')^2 = 4\pi\varepsilon^2$. The complementary Taylor lower bound in $(37)$ gives $\pi^p\int_0^1 f_\varepsilon^p - 1 \ge \frac{\varepsilon^2}{2}\bigl(\frac{p(p - 7)}{2} - C_p(4p + 1)\varepsilon\bigr) > \frac{p(p - 7)}{8}\varepsilon^2 > 0$.
+
+\end{proof}
+
+One might conjecture from Theorem~6.6 that constant-width curves maximize $\int_0^1 f^p$ globally all the way up to $p = 7$. Our next theorem disproves this: the phase transition from constant width to elongated shapes is \emph{first-order} (subcritical), occurring strictly below $p = 7$.
+
+\begin{theorem}[{Subcritical global $L^p$ symmetry breaking for $p \ge 13/2$, \texttt{roll\allowbreak ing\allowbreak Width\string_\allowbreak Lp\string_\allowbreak sub\allowbreak critical\string_\allowbreak sym\allowbreak metry\string_\allowbreak breaking}}]
+There exists a centrally symmetric $C^2_+$ body $K$ with $h_K \in C^\infty(\mathbb{R})$ and rolling-width function $f \in C^\infty(\mathbb{R})$ such that
+
+\begin{equation}
+\int_0^1 f(x)^p\,dx > \frac{1}{\pi^p} \qquad \text{for every } p \ge \frac{13}{2}. \tag{39}
+\end{equation}
+
+\end{theorem}
+
+\begin{proof}
+Define the strictly positive, even, $\pi$-periodic $C^\infty$ radius of curvature
+
+\begin{equation}
+\rho(\theta) = \frac{1}{Z}\bigl(25\cos^{600}\theta + \sin^{32}\theta\bigr), \qquad Z = \int_0^{2\pi}\bigl(25\cos^{600}\theta + \sin^{32}\theta\bigr)\,d\theta. \tag{40}
+\end{equation}
+
+Because $\rho$ is $\pi$-periodic, $\int_0^{2\pi}\rho(\theta)\cos\theta\,d\theta = \int_0^{2\pi}\rho(\theta)\sin\theta\,d\theta = 0$, so its Green potential $h = h_K \in C^\infty(\mathbb{R})$ defines a centrally symmetric $C^2_+$ body $K$ of unit perimeter with smooth rolling width $f \in C^\infty(\mathbb{R})$ and $\pi$-periodic width $w(\theta) = \frac{1}{2}\int_0^{2\pi}\rho(t)|\sin(t - \theta)|\,dt$. Geometrically, the sharp spike $25\cos^{600}\theta$ builds long nearly flat vertical sides near $\theta \in \{0, \pi\}$ that push $w(\pi/2)$ well above $\frac{1}{\pi}$ (with $\pi w(\pi/2) \approx 1.371002$), while the broader secondary lobe $\sin^{32}\theta$ places substantial rolling measure near $\theta = \pi/2$ where $(\pi w(\pi/2))^{13/2} \approx 7.775857$ outweighs the small widths along the flat sides.
+
+By convexity of $s \mapsto s^{2p/13}$ for $p > 13/2$ (yielding $(\pi f)^p \ge 1 + \frac{2p}{13}((\pi f)^{13/2} - 1)$), the single strict inequality $M_{13/2} = \int_0^1 (\pi f(x))^{13/2}\,dx > 1$ implies $\int_0^1 (\pi f(x))^p\,dx > 1$ for every $p \ge 13/2$. To prove $M_{13/2} > 1$ by closed-form rational enclosures, write $I_n = \int_0^{\pi/2}\cos^n\theta\,d\theta = \int_0^{\pi/2}\sin^n\theta\,d\theta$, evaluated via the integration-by-parts recurrence $(n + 2)I_{n + 2} = (n + 1)I_n$ from $I_0 = \frac{\pi}{2}$ and $I_1 = 1$, so that $Z = 100 I_{600} + 4 I_{32}$ and $(n + 1)I_n I_{n + 1} = \frac{\pi}{2}$. By quadrant symmetry and dropping the positive $25\cos^{600}(\frac{\pi}{2} - u)$ term in $\rho(\frac{\pi}{2} - u)$,
+
+\begin{equation}
+M_{13/2} = 4\int_0^{\pi/2} \bigl(\pi w(\tfrac{\pi}{2} - u)\bigr)^{13/2}\rho(\tfrac{\pi}{2} - u)\,du \ge \frac{4}{Z}\int_0^{\pi/2} \bigl(\pi w(\tfrac{\pi}{2} - u)\bigr)^{13/2}\cos^{32} u\,du. \tag{41}
+\end{equation}
+
+Folding $[0, \pi]$ across $\frac{\pi}{2}$ via $\rho(\pi - t) = \rho(t)$ gives $w(\frac{\pi}{2} - u) = \int_0^{\pi/2}\rho(t)\bigl(|\cos(t + u)| + |\cos(t - u)|\bigr)\,dt$. For all $t, u \in [0, \frac{\pi}{2}]$, one has $|\cos(t + u)| + |\cos(t - u)| = 2\max(\cos t\cos u, \sin t\sin u)$, so bounding the first factor by $2\cos t\cos u$ on $25\cos^{600} t$ and by $2\sin t\sin u$ on $\sin^{32} t$ yields the explicit linear trigonometric lower bound
+
+\begin{equation}
+\pi w(\tfrac{\pi}{2} - u) \ge \frac{2\pi}{Z}\bigl(25 I_{601}\cos u + I_{33}\sin u\bigr) \ge \alpha\cos u + \beta\sin u, \qquad \alpha = \frac{167}{125}, \qquad \beta = \frac{28}{125}, \tag{42}
+\end{equation}
+
+verified by exact rational arithmetic from the Wallis identity and standard rational enclosures for $\pi$. Writing $(\alpha\cos u + \beta\sin u)^{13/2} = (\alpha\cos u + \beta\sin u)^7 / (\alpha\cos u + \beta\sin u)^{1/2}$, noting that $(\alpha\cos u + \beta\sin u)^2 \le \alpha^2 + \beta^2 \le s_R^4$ with $s_R = \frac{1167}{1000}$ so that $(\alpha\cos u + \beta\sin u)^{1/2} \le s_R$, and retaining the first three non-negative binomial terms $\alpha^7\cos^7 u + 7\alpha^6\beta\cos^6 u\sin u + 21\alpha^5\beta^2\cos^5 u\sin^2 u$ against $\cos^{32} u$ lowers the right-hand side of $(41)$ to $\frac{4}{Z s_R}\bigl(\alpha^7 I_{39} + \frac{7}{39}\alpha^6\beta + 21\alpha^5\beta^2(I_{37} - I_{39})\bigr)$. Exact rational evaluation confirms that this lower bound strictly exceeds $1$ (with the true value being $M_{13/2} \approx 1.102900 > 1$), establishing $(39)$.
+
+\end{proof}
+
+Table~1 compares the normalized invariants across the principal explicit curves proved in Sections 2--7, and Table~2 displays the normalized power moments $M_p(f) = \int_0^1 (\pi f(x))^p\,dx$ of the subcritical witness $(40)$, all rounded to six decimal places.
+
+\begin{table}[ht]
+\centering
+\caption{Benchmark rolling-width profiles of unit perimeter compared against the smooth decoy $f_{\mathrm{dec}}(x) = \frac{3}{10} - \frac{3}{100}\cos(4\pi x)$ of Theorem~7.2 (with $1/\pi \approx 0.318310$, $1/\pi^2 \approx 0.101321$, $\pi \approx 3.141593$, and $4\,\mathrm{Area}(K_R) = 2(\pi - \sqrt{3})/\pi^2 \approx 0.285633 < 0.318310$).}
+\scriptsize
+
+\begin{tabular}{@{}lccrrrrrc@{}}
+\toprule
+
+Profile & Smooth & Sym & $\min f$ & $\max f$ & $\int_0^1 f$ & $\int_0^1 f^2$ & $\int_0^1 f^{-1}$ & Valid \\
+\midrule
+
+Circle $r = 1/(2\pi)$ & yes & yes & $0.318310$ & $0.318310$ & $0.318310$ & $0.101321$ & $3.141593$ & yes \\
+
+Reuleaux triangle $K_R$ & no & no & $0.318310$ & $0.318310$ & $0.318310$ & $0.101321$ & $3.141593$ & yes \\
+
+Circular lens $K_L$ ($\pi/3$) & no & yes & $0.358099$ & $0.413497$ & multi & multi & multi & fan \\
+
+Witness $(40)$ & yes & yes & $0.086130$ & $0.436404$ & $0.142012$ & $0.034871$ & $9.679247$ & yes \\
+
+Decoy $f_{\mathrm{dec}}$ & yes & half & $0.270000$ & $0.330000$ & $0.300000$ & $0.090450$ & $3.350126$ & no \\
+
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Normalized power moments $M_p(f) = \pi^p \int_0^1 f(x)^p\,dx$ for the centrally symmetric $C^\infty$ witness $\rho(\theta) = Z^{-1}(25\cos^{600}\theta + \sin^{32}\theta)$ ($Z \approx 5.993833$, $\pi w(0) \approx 0.270586$, $\pi w(\pi/2) \approx 1.371002$), confirming Theorem~6.5 at $p \in \{-1, 1, 2\}$ and Theorem~6.7 for $p \ge 6.5 < 7$.}
+\footnotesize
+
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+
+Exponent $p$ & $-1.0$ & $1.0$ & $2.0$ & $4.0$ & $6.0$ & $6.2$ & $6.5$ & $7.0$ \\
+\midrule
+
+$M_p(f) = \int_0^1 (\pi f)^p$ & $3.081000$ & $0.446144$ & $0.344163$ & $0.513496$ & $0.944567$ & $1.004942$ & $1.102900$ & $1.288007$ \\
+
+Circle value $1$ & $> 1$ & $< 1$ & $< 1$ & $< 1$ & $< 1$ & $> 1$ & $> 1$ & $> 1$ \\
+
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Antipodal Trough-Curvature Obstruction and Smooth Decoy Refutation}
+
+\subsection{The sharp antipodal trough-curvature inequality}
+
+In the $C^2_+$ setting, if $x_0$ is a local minimum of $f$, then $f'(x_0) = 0$ and $x_1 = \tau(x_0) \in (x_0, x_0 + 1)$ is an antipodal local minimum with $f(x_1) = f(x_0)$. Evaluating the curvature-involution ODE $(f'/\kappa)' + f\kappa = 1 + \tau'$ at $x_0$ (where $(f'/\kappa)'(x_0) = f''(x_0)/\kappa(x_0)$ because $f'(x_0) = 0$) gives
+
+\begin{equation}
+\frac{f''(x_0)}{\kappa(x_0)} + f(x_0)\kappa(x_0) = 1 + \frac{\kappa(x_0)}{\kappa(x_1)}. \tag{43}
+\end{equation}
+
+Writing $r_i = \kappa(x_i)^{-1} = \rho(\Theta(x_i)) > 0$ for $i \in \{0, 1\}$, multiplying $(43)$ by $\kappa(x_0) = r_0^{-1}$ gives $f''(x_0) = (r_0 + r_1 - f(x_0))/r_0^2$, and symmetrically $f''(x_1) = (r_0 + r_1 - f(x_0))/r_1^2$. When $f''(x_0) > 0$ and $f''(x_1) > 0$, the common numerator $D = r_0 + r_1 - f(x_0)$ is strictly positive, so the arithmetic-geometric mean inequality gives $r_0 + r_1 = D + f(x_0) \ge 2\sqrt{f(x_0)\,D}$ and therefore
+
+\begin{equation}
+\frac{1}{\sqrt{f(x_0)f''(x_0)}} + \frac{1}{\sqrt{f(x_1)f''(x_1)}} = \frac{r_0 + r_1}{\sqrt{f(x_0)\,D}} \ge 2. \tag{44}
+\end{equation}
+
+Equality in $(44)$ holds precisely when $r_0 + r_1 = 2 f(x_0)$ (so that $D = f(x_0)$), which allows one of $f(x_0)f''(x_0) = f(x_0)^2/r_0^2$ or $f(x_1)f''(x_1) = f(x_0)^2/r_1^2$ to exceed $1$ on asymmetric bodies ($r_0 \ne r_1$), while enforcing $\min(f(x_0)f''(x_0), f(x_1)f''(x_1)) \le 1$ universally and $f(x_0)f''(x_0) \le 1$ whenever the two antipodal troughs have equal second derivative.
+
+To rule out an arbitrary smooth candidate $f$ from \texttt{Is\allowbreak Rolling\allowbreak Width\allowbreak Function} (and not merely from \texttt{Is\allowbreak C2\allowbreak Plus\allowbreak Rolling\allowbreak Width}), one must prove $(44)$ \emph{without} assuming $K \in C^2_+$, since a priori a smooth $f$ could arise from a non-$C^2_+$ smooth strictly convex body (compare Theorem~4.3(3)). We accomplish this directly from the Cauchy-sine integral representation $(10)$ via a nonlinear differential-inequality bootstrap for the modulus of $S = \Theta^{-1}$ at $\theta_0$ and $\theta_0 + \pi$.
+
+\begin{theorem}[{Sharp antipodal trough-curvature obstruction, \texttt{roll\allowbreak ing\allowbreak Width\string_\allowbreak antipodal\string_\allowbreak trough\string_\allowbreak inequality}}]
+The curvature of rolling-width functions at local extrema obeys the following sharp dichotomy:
+
+\begin{enumerate}[leftmargin=2em]
+
+\item Let $f$ be any rolling-width function and $x_0 \in \mathbb{R}$ any local minimum of $f$. There exists $x_1 \in (x_0, x_0 + 1)$ such that $f(x_1) = f(x_0)$, $x_1$ is a local minimum of $f$, and whenever $f$ is differentiable near $x_0$ and $x_1$ and $f'$ is differentiable at $x_0$ and $x_1$ with $f''(x_0) > 0$ and $f''(x_1) > 0$, inequality $(44)$ holds and consequently $\min\bigl(f(x_0)f''(x_0), f(x_1)f''(x_1)\bigr) \le 1$.
+
+\item For every $b \in \mathbb{R}$ with $|b| < \frac{1}{20}$, there exist a $C^2_+$ body $K$, a rolling-width function $f \in C^\infty(\mathbb{R})$ of $K$, and global minimizers $x_0 < x_1 < x_0 + 1$ with $f(x_1) = f(x_0)$,
+
+\begin{equation}
+f(x_0)f''(x_0) = \frac{1}{(1 + 5b)^2}, \qquad f(x_1)f''(x_1) = \frac{1}{(1 - 5b)^2}, \qquad \frac{1}{\sqrt{f(x_0)f''(x_0)}} + \frac{1}{\sqrt{f(x_1)f''(x_1)}} = 2. \tag{45}
+\end{equation}
+
+\item In contrast, at global maxima there is no one-sided curvature bound beyond $f''(x_m) \le 0$: for every $M \in \mathbb{R}$, there exist a $C^2_+$ body $K$, its rolling width $f \in C^\infty(\mathbb{R})$, and a global maximizer $x_m$ of $f$ satisfying $f(x_m)f''(x_m) < -M$.
+
+\end{enumerate}
+
+\end{theorem}
+
+\begin{proof}
+For (1), write $f(x) = \mathcal{W}_\Theta(\Theta(x))$ via Theorem~3.1, let $S = \Theta^{-1}$, set $\theta_0 = \Theta(x_0)$ and $x_1 = S(\theta_0 + \pi) \in (x_0, x_0 + 1)$. Since $\tau = S \circ (\Theta + \pi)$ is a homeomorphism and $f \circ \tau = f$, one has $f(x_1) = f(x_0)$ and $x_1$ is a local minimum of $f$. Assume $f''(x_0) = c_0 > 0$ and $f''(x_1) = c_1 > 0$. For any angle increment $z \in (0, \pi/2]$, write $k_+(z) = S(\theta_0 + z) - x_0 > 0$ and $o_+(z) = S(\theta_0 + \pi + z) - x_1 > 0$. Decomposing $|\sin(\Theta(y) - (\theta_0 + z))| - |\sin(\Theta(y) - \theta_0)|$ across the four subintervals where $\sin(\Theta(y) - \theta_0)$ and $\sin(\Theta(y) - \theta_0 - z)$ have constant sign and using the trigonometric identity $\sin(\alpha - z) - \sin\alpha = -(1 - \cos z)\sin\alpha - \cos\alpha\sin z$ yields the exact Cauchy-sine increment identity
+
+\begin{equation}
+\begin{aligned}
+\mathcal{W}_\Theta(\theta_0 + z) - \mathcal{W}_\Theta(\theta_0) &= -(1 - \cos z)f(x_0) - D_0\sin z + \int_{x_0}^{x_0 + k_+(z)} \sin(z - (\Theta(y) - \theta_0))\,dy\\
+&\quad + \int_{x_1}^{x_1 + o_+(z)} \sin(z - (\Theta(y) - \theta_0 - \pi))\,dy,
+\end{aligned} \tag{46}
+\end{equation}
+
+where $D_0 = \frac{1}{2}\int_0^1 \mathrm{sgn}(\sin(\Theta(y) - \theta_0))\cos(\Theta(y) - \theta_0)\,dy$ (with $\mathrm{sgn}(0) = 0$); adding $(46)$ to its reflected counterpart for $z \mapsto -z$ cancels the odd term $-D_0\sin z$ directly without requiring differentiability of $\mathcal{W}_\Theta$ at $\theta_0$. Bounding $\sin t \le t$ in both positive-remainder integrals and applying Fubini's theorem to the monotone inverse $S$ gives
+
+\begin{equation}
+\begin{aligned}
+&\int_{x_0}^{x_0 + k_+(z)} \sin(z - (\Theta(y) - \theta_0))\,dy \le \int_0^z k_+(u)\,du,\\
+&\int_{x_1}^{x_1 + o_+(z)} \sin(z - (\Theta(y) - \theta_0 - \pi))\,dy \le \int_0^z o_+(u)\,du,
+\end{aligned} \tag{47}
+\end{equation}
+
+with analogous bounds on $(x_0 - k_-(z), x_0)$ and $(x_1 - o_-(z), x_1)$, where $k_-(u) = x_0 - S(\theta_0 - u) > 0$ and $o_-(u) = x_1 - S(\theta_0 + \pi - u) > 0$. Define the symmetrized four-branch increment $G(u) = k_+(u) + o_+(u) + k_-(u) + o_-(u)$ for $u > 0$ with $G(0) = 0$, and set $I(z) = \int_0^z G(u)\,du$. Since $S$ is continuous, $G$ is continuous on $[0, \pi/2]$ with $I'(u) = G(u)$. By second-order Peano expansion at the local minima $x_0$ and $x_1$ (where $f'(x_0) = f'(x_1) = 0$), for every $\varepsilon \in (0, 1)$ there exists $\eta \in (0, \pi/2]$ such that $2(1 - \cos u) \ge (1 - \varepsilon)u^2$ and
+
+\begin{equation}
+f(x_0 \pm k_\pm(u)) - f(x_0) \ge \frac{1 - \varepsilon}{2}c_0\,k_\pm(u)^2, \qquad f(x_1 \pm o_\pm(u)) - f(x_1) \ge \frac{1 - \varepsilon}{2}c_1\,o_\pm(u)^2 \tag{48}
+\end{equation}
+
+for all $u \in [0, \eta]$. Writing $\Delta_\pm(u) = \mathcal{W}_\Theta(\theta_0 \pm u) - \mathcal{W}_\Theta(\theta_0) \ge 0$, one has $\Delta_+(u) = f(x_0 + k_+(u)) - f(x_0) = f(x_1 + o_+(u)) - f(x_1)$, so $(48)$ gives $k_+(u) \le c_0^{-1/2}\sqrt{2\Delta_+(u)/(1 - \varepsilon)}$ and $o_+(u) \le c_1^{-1/2}\sqrt{2\Delta_+(u)/(1 - \varepsilon)}$. Setting $S_{\mathrm{inv}} = c_0^{-1/2} + c_1^{-1/2}$, adding the two bounds and squaring gives $\Delta_+(u) \ge \frac{1 - \varepsilon}{2 S_{\mathrm{inv}}^2}(k_+(u) + o_+(u))^2$, and similarly $\Delta_-(u) \ge \frac{1 - \varepsilon}{2 S_{\mathrm{inv}}^2}(k_-(u) + o_-(u))^2$. Applying $(k_+ + o_+ + k_- + o_-)^2 \le 2(k_+ + o_+)^2 + 2(k_- + o_-)^2$ together with $(46)$ and $(47)$ yields
+
+\begin{equation}
+\frac{1 - \varepsilon}{4 S_{\mathrm{inv}}^2}\,G(u)^2 \le \Delta_+(u) + \Delta_-(u) \le -2(1 - \cos u)f(x_0) + I(u) \qquad \text{for all } u \in [0, \eta]. \tag{49}
+\end{equation}
+
+Using $2(1 - \cos u) \ge (1 - \varepsilon)u^2$ and multiplying $(49)$ by $\frac{4 S_{\mathrm{inv}}^2}{1 - \varepsilon}$, the function $I$ satisfies the differential inequality
+
+\begin{equation}
+I'(u)^2 + \mu\,u^2 \le 2C\,I(u) \qquad \text{on } [0, \eta], \qquad I(0) = 0, \tag{50}
+\end{equation}
+
+with $\mu = 4 S_{\mathrm{inv}}^2 f(x_0) > 0$ and $C = \frac{2}{1 - \varepsilon} S_{\mathrm{inv}}^2 > 0$. Any $C^1$ solution of $(50)$ on $[0, \eta]$ with $I(0) = 0$, $I' \ge 0$, and $\eta, \mu, C > 0$ satisfies $4\mu \le C^2$. Indeed, for each $u \in (0, \eta]$, letting $M_u = \max_{t \in [0, u]} I'(t) = I'(r_u)$ gives $I(r_u) \le M_u u$ and $M_u^2 \le 2C I(r_u) \le 2C M_u u$, so $M_u \le 2C u$ and hence $I(u) \le 2C u^2$ on $[0, \eta]$. Define inductively $w_0 = 2C$ and $w_{n + 1} = \frac{1}{2}\sqrt{2C w_n - \mu}$: whenever $0 \le I(u) \le w_n u^2$ holds on $[0, \eta]$, evaluating $(50)$ at $u = \eta > 0$ forces $2C w_n - \mu \ge 0$, and then $I'(t) \le \sqrt{2C w_n - \mu}\,t$ for all $t \in [0, \eta]$, whose integral yields $I(u) \le \frac{1}{2}\sqrt{2C w_n - \mu}\,u^2 = w_{n + 1} u^2$ on $[0, \eta]$ (with $w_{n + 1} \le w_n$ since $4(w_n^2 - w_{n + 1}^2) = (2w_n - C/2)^2 + (\mu - C^2/4)$). If $4\mu > C^2$, then $0 \le w_{n + 1} \le w_n \le 2C$ for all $n$ and $w_n - w_{n + 1} = \frac{(2w_n - C/2)^2 + (\mu - C^2/4)}{4(w_n + w_{n + 1})} \ge \frac{4\mu - C^2}{64 C} > 0$, contradicting $w_n \ge 0$ for large $n$. Therefore $4\mu \le C^2$, which simplifies to $16 S_{\mathrm{inv}}^2 f(x_0) \le \frac{4}{(1 - \varepsilon)^2} S_{\mathrm{inv}}^4$, that is, $2(1 - \varepsilon) \le f(x_0)^{-1/2} S_{\mathrm{inv}} = (f(x_0)c_0)^{-1/2} + (f(x_1)c_1)^{-1/2}$ since $f(x_1) = f(x_0)$. Letting $\varepsilon \to 0^+$ establishes $(44)$, and consequently at least one of the two summands is at least $1$, giving $\min(f(x_0)c_0, f(x_1)c_1) \le 1$.
+
+For (2), fix $b \in \mathbb{R}$ with $|b| < \frac{1}{20}$, set $a = \frac{1}{10\pi}$ and $c = \frac{b}{2\pi}$, and define $h(\theta) = \frac{1}{2\pi} + a\cos 2\theta + c\sin 3\theta$. Then $\rho(\theta) = h(\theta) + h''(\theta) = \frac{1}{2\pi} - 3a\cos 2\theta - 8c\sin 3\theta$ is strictly positive everywhere because $3a + 8|c| = \frac{3/10 + 4|b|}{\pi} < \frac{3/10 + 1/5}{\pi} = \frac{1}{2\pi}$, and $\int_0^{2\pi}\rho(\theta)\,d\theta = 1$, defining a $C^\infty$ strictly convex body $K$ of unit perimeter with directional width $w_K(\theta) = \frac{1}{\pi} + \frac{1}{5\pi}\cos 2\theta$. The global minima of $w_K$ occur at $\theta_0 = \frac{\pi}{2}$ and $\theta_1 = \frac{3\pi}{2}$, where $w_K(\theta_i) = \frac{4}{5\pi}$, $w_K''(\theta_i) = \frac{4}{5\pi}$, $\rho(\frac{\pi}{2}) = \frac{4}{5\pi}(1 + 5b) > 0$, and $\rho(\frac{3\pi}{2}) = \frac{4}{5\pi}(1 - 5b) > 0$ (satisfying the equality condition $\rho(\frac{\pi}{2}) + \rho(\frac{3\pi}{2}) = 2w_K(\frac{\pi}{2})$). At the corresponding rolling parameters $x_0 = S(\frac{\pi}{2}) < x_1 = S(\frac{3\pi}{2}) < x_0 + 1$, one has $f(x_0) = f(x_1) = \frac{4}{5\pi}$, $f(x_0)f''(x_0) = \frac{w_K(\pi/2)w_K''(\pi/2)}{\rho(\pi/2)^2} = \frac{1}{(1 + 5b)^2}$, $f(x_1)f''(x_1) = \frac{1}{(1 - 5b)^2}$, and since $1 \pm 5b > 0$ the sum of reciprocal square roots equals $(1 + 5b) + (1 - 5b) = 2$.
+
+For (3), given $M \in \mathbb{R}$, take $h_\varepsilon(\theta) = \frac{1}{2\pi} + a_\varepsilon\cos 2\theta$ with $a_\varepsilon = \frac{1}{6\pi}(1 - \varepsilon)$ and $\varepsilon \in (0, 1)$. Then $3a_\varepsilon < \frac{1}{2\pi}$, the global maximum occurs at $\theta = 0$ ($x_m = 0$) where $w(0) = \frac{1}{\pi} + 2a_\varepsilon > \frac{1}{\pi}$, $w''(0) = -8a_\varepsilon$, and $\rho(0) = \frac{1}{2\pi} - 3a_\varepsilon = \frac{\varepsilon}{2\pi}$, giving $f(0)f''(0) = -\frac{8a_\varepsilon w(0)}{\rho(0)^2} \to -\infty$ as $\varepsilon \to 0^+$; choosing $\varepsilon > 0$ small yields $f(0)f''(0) < -M$.
+
+\end{proof}
+
+\subsection{Explicit smooth decoy refutation}
+
+\begin{theorem}[{Smooth decoy passing all basic global tests yet excluded by trough curvature, \texttt{smooth\string_\allowbreak decoy\string_\allowbreak not\string_\allowbreak roll\allowbreak ing\allowbreak Width}}]
+The function
+
+\begin{equation}
+f_{\mathrm{dec}}(x) = \frac{3}{10} - \frac{3}{100}\cos(4\pi x) \tag{51}
+\end{equation}
+
+belongs to $C^\infty(\mathbb{R})$, has period $1/2$ (hence period $1$, with fourfold multiplicity on the open interval $(27/100, 33/100)$), and satisfies:
+
+\begin{enumerate}[leftmargin=2em]
+
+\item \textup{Range and $1/\pi$-straddling:} $\frac{27}{100} \le f_{\mathrm{dec}}(x) \le \frac{33}{100}$ for all $x \in \mathbb{R}$, with $0 < \frac{27}{100} < \frac{1}{\pi} < \frac{33}{100} < \frac{1}{2}$;
+
+\item \textup{Strict mean and $L^2$ bounds:} $\int_0^1 f_{\mathrm{dec}}(x)\,dx = \frac{3}{10} < \frac{1}{\pi}$ and $\int_0^1 f_{\mathrm{dec}}(x)^2\,dx = \frac{1809}{20000} < \frac{1}{\pi^2}$;
+
+\item \textup{Strict harmonic bound:} $\int_0^1 f_{\mathrm{dec}}(x)^{-1}\,dx > \pi$;
+
+\item \textup{Trough-curvature violation and non-realizability:} $f_{\mathrm{dec}}(0)f_{\mathrm{dec}}''(0) = \frac{81}{625}\pi^2 > 1$, and $f_{\mathrm{dec}}$ is not a rolling-width function.
+
+\end{enumerate}
+
+\end{theorem}
+
+\begin{proof}
+Smoothness, $1/2$-periodicity, and the range $[27/100, 33/100]$ follow from $|\cos(4\pi x)| \le 1$, while $3.14 < \pi < 3.15$ gives $\frac{27}{100} < \frac{3}{10} < \frac{1}{\pi} < \frac{33}{100}$. Direct integration using $\int_0^1 \cos(4\pi x)\,dx = 0$ and $\int_0^1 \cos^2(4\pi x)\,dx = \frac{1}{2}$ gives $\int_0^1 f_{\mathrm{dec}} = \frac{3}{10}$ and $\int_0^1 f_{\mathrm{dec}}^2 = \frac{9}{100} + \frac{9}{20000} = \frac{1809}{20000} < \frac{1}{\pi^2}$ (since $1809 \cdot \pi^2 < 1809 \cdot 10 = 18090 < 20000$). By Cauchy-Schwarz, $\int_0^1 f_{\mathrm{dec}}^{-1} \ge \bigl(\int_0^1 f_{\mathrm{dec}}\bigr)^{-1} = \frac{10}{3} > \pi$ (indeed $\int_0^1 f_{\mathrm{dec}}^{-1} = (\frac{9}{100} - \frac{9}{10000})^{-1/2} = (\frac{891}{10000})^{-1/2} = \frac{100}{9\sqrt{11}} \approx 3.350126 > 3.141593$). At $x_0 = 0$, $f_{\mathrm{dec}}$ attains its global minimum $f_{\mathrm{dec}}(0) = \frac{27}{100}$ with $f_{\mathrm{dec}}''(x) = \frac{12}{25}\pi^2\cos(4\pi x)$ and $f_{\mathrm{dec}}''(0) = \frac{12}{25}\pi^2 > 0$, giving $f_{\mathrm{dec}}(0)f_{\mathrm{dec}}''(0) = \frac{81}{625}\pi^2 > \frac{81 \cdot 9}{625} = \frac{729}{625} > 1$. Moreover, every point $x_1 \in (0, 1)$ with $f_{\mathrm{dec}}(x_1) = \frac{27}{100}$ satisfies $\cos(4\pi x_1) = 1$, forcing $x_1 = \frac{1}{2}$ where $f_{\mathrm{dec}}(\frac{1}{2})f_{\mathrm{dec}}''(\frac{1}{2}) = \frac{81}{625}\pi^2 > 1$ as well. Hence $\min\bigl(f_{\mathrm{dec}}(0)f_{\mathrm{dec}}''(0), f_{\mathrm{dec}}(x_1)f_{\mathrm{dec}}''(x_1)\bigr) > 1$, contradicting Theorem~7.1(1). Therefore $f_{\mathrm{dec}}$ is not a rolling-width function of any smooth strictly convex planar body of unit perimeter.
+\end{proof}
+
+\section{Synthesis, Open Problems, and Declaration Map}
+
+\subsection{Combined characterization theorem and open problems}
+
+\begin{theorem}[{Combined rolling-width theorem, \texttt{roll\allowbreak ing\string_\allowbreak width\string_\allowbreak charac\allowbreak ter\allowbreak ization\string_\allowbreak summary}}]
+The class of unit-perimeter planar rolling-width functions satisfies simultaneously: $(1)$ the universal Cauchy-sine integral characterization (Theorem~3.1); $(2)$ the intrinsic $C^2_+$ curvature-involution ODE characterization (Theorem~4.1); $(3)$ Euclidean congruence rigidity for all piecewise strictly monotone $C^2_+$ rolling widths (Theorem~5.3); $(4)$ breaking of $1/2$-periodicity by smooth piecewise strictly monotone asymmetric $C^2_+$ bodies (Theorem~4.5); $(5)$ existence of a non-constant $C^2_+$ rolling width realized by a continuum of pairwise non-congruent $C^2_+$ bodies (Theorem~5.4); $(6)$ the universal sharp mean inequality $\int_0^1 f \le 1/\pi$ with constant-width rigidity (Theorem~6.3); $(7)$ subcritical global $L^p$ symmetry breaking above $\pi^{-p}$ for all $p \ge 13/2$ by a centrally symmetric $C^\infty$ body (Theorem~6.7); and $(8)$ exclusion of the explicit smooth decoy $f_{\mathrm{dec}}(x) = \frac{3}{10} - \frac{3}{100}\cos(4\pi x)$ (Theorem~7.2).
+
+\end{theorem}
+
+\begin{proof}
+Combine Theorems 3.1, 4.1, 5.3, 4.5 (specialized at $a = \frac{1}{24\pi}$, $b = \frac{1}{64\pi}$, where $3a + 8|b| = \frac{1}{4\pi} < \frac{1}{2\pi}$), 5.4(2), 6.3, 6.7, and 7.2.
+\end{proof}
+
+Two natural problems remain open for further investigation:
+
+\begin{enumerate}[leftmargin=2em]
+
+\item \textbf{Exact global critical $L^p$ exponent.} Theorems 6.5 and 6.7 establish that the supremum
+
+\begin{equation}
+p_* = \sup\left\{p > 0 : \int_0^1 f(x)^p\,dx \le \frac{1}{\pi^p} \text{ for every rolling-width function } f\right\} \tag{52}
+\end{equation}
+
+satisfies $2 \le p_* < \frac{13}{2} < 7$, and Table~2 further lowers the upper bound numerically below $6.2$ (while optimizing over two-spike curvature measures pushes $M_p(f) > 1$ slightly below $p = 6$). Determining the exact value of $p_*$ and the structure of extremal maximizers for $p > p_*$ (in particular whether every global maximizer approaches a degenerate singular-curvature limit as $p \to \infty$, since $\sup_f \|f\|_\infty = \frac{1}{2} > \frac{1}{\pi}$) remains open.
+
+\item \textbf{Higher-dimensional geodesic rolling height functions.} When a smooth compact strictly convex body $K \subset \mathbb{R}^d$ ($d \ge 3$) of unit surface area (or fixed mean width) rolls without slipping along a hyperplane $H \cong \mathbb{R}^{d-1}$ following a prescribed curve in $H$, the upper parallel support height depends on both the Gauss-Kronecker curvature operator and the holonomy of the rolling trajectory on $\partial K$; finding an intrinsic characterization analogous to Theorems 3.1 and 4.1 in dimension $d \ge 3$ is an interesting direction.
+
+\end{enumerate}
+
+\subsection{Declaration correspondence}
+
+Table~3 records the complete correspondence between the mathematical definitions and theorems of Sections 2--8 and all 58 exported declarations (33 definitions and abbreviations followed by the 25 theorems) in the namespace \texttt{Mathoverflow291143} of \texttt{Mathoverflow291143.lean}, ordered by strictly ascending source line.
+
+{\scriptsize\setlength{\tabcolsep}{2.8pt}
+\begin{longtable}{@{}rlll@{}}
+
+\caption{Complete strictly ascending declaration map for \texttt{Mathoverflow291143} (58 public exports: 33 definitions and abbreviations, 25 theorems).} \\
+\toprule
+
+Line & Kind & Identifier (\texttt{Mathoverflow291143.*}) & Correspondence \\
+\midrule
+\endfirsthead
+
+\toprule
+Line & Kind & Identifier (\texttt{Mathoverflow291143.*}) & Correspondence \\
+\midrule
+\endhead
+
+\bottomrule
+\endfoot
+
+\texttt{\#L27} & \texttt{abbrev} & \texttt{Plane} & Euclidean plane $\mathbb{R}^2$ \\
+
+\texttt{\#L29} & \texttt{def} & \texttt{planePoint} & Cartesian point $(x, y) \in \mathbb{R}^2$ \\
+
+\texttt{\#L32} & \texttt{def} & \texttt{unitNormal} & Unit normal $u(\theta)$ in $(1)$ \\
+
+\texttt{\#L35} & \texttt{def} & \texttt{unitTangent} & Unit tangent $u^\perp(\theta)$ in $(1)$ \\
+
+\texttt{\#L38} & \texttt{def} & \texttt{rotatePlane} & Planar rotation $R_\varphi$ in $(1)$ \\
+
+\texttt{\#L42} & \texttt{def} & \texttt{IsStrictlyConvexBody} & Compact strictly convex body \\
+
+\texttt{\#L45} & \texttt{def} & \texttt{supportFun} & Support function $h_K$ in $(2)$ \\
+
+\texttt{\#L49} & \texttt{def} & \texttt{widthFun} & Directional width $w_K$ in $(2)$ \\
+
+\texttt{\#L53} & \texttt{def} & \texttt{IsSupportCurve} & Support curve $\gamma : \mathbb{R} \to \partial K$ \\
+
+\texttt{\#L57} & \texttt{def} & \texttt{IsSmoothBoundary} & Unique supporting outer normal on $\partial K$ \\
+
+\texttt{\#L64} & \texttt{def} & \texttt{signedArcLength} & Signed variation arc length $s_{\gamma, \theta_0}$ in $(5)$ \\
+
+\texttt{\#L69} & \texttt{def} & \texttt{HasUnitPerimeter} & Unit total variation $V_0^{2\pi}(\gamma) = 1$ \\
+
+\texttt{\#L72} & \texttt{def} & \texttt{planarArea} & Two-dimensional Lebesgue area \\
+
+\texttt{\#L75} & \texttt{def} & \texttt{centralSymmetrization} & Difference body $\frac{1}{2}(K - K)$ \\
+
+\texttt{\#L78} & \texttt{def} & \texttt{IsCentrallySymmetric} & Central symmetry $K = 2c - K$ \\
+
+\texttt{\#L82} & \texttt{def} & \texttt{AreEuclideanCongruent} & Surjective Euclidean isometry equivalence \\
+
+\texttt{\#L86} & \texttt{def} & \texttt{bodyFromSupport} & Minkowski support-half-space envelope \\
+
+\texttt{\#L90} & \texttt{def} & \texttt{IsRollingWidthOf} & Rolling-width relation $f(s_{\gamma, \theta_0}(\theta)) = w_K(\theta)$ \\
+
+\texttt{\#L96} & \texttt{def} & \texttt{IsRollingWidthFunction} & Smooth strictly convex rolling-width class \\
+
+\texttt{\#L101} & \texttt{def} & \texttt{IsCornerRollingProfileOf} & Set-valued corner rolling profile $F(x)$ \\
+
+\texttt{\#L107} & \texttt{def} & \texttt{IsSingleValuedRollingWidthOf} & Single-valued cornered rolling width \\
+
+\texttt{\#L113} & \texttt{def} & \texttt{cauchySineWidth} & Functional $\mathcal{W}_\Theta(\theta)$ in $(7)$ \\
+
+\texttt{\#L119} & \texttt{def} & \texttt{IsAdmissibleAngleProfile} & Admissible angle profile in $(8)$ \\
+
+\texttt{\#L125} & \texttt{def} & \texttt{IsCornerAngleProfile} & Monotone corner angle profile \\
+
+\texttt{\#L129} & \texttt{def} & \texttt{leftAngle} & Left angle limit $\Theta^-(x)$ in $(9)$ \\
+
+\texttt{\#L132} & \texttt{def} & \texttt{rightAngle} & Right angle limit $\Theta^+(x)$ in $(9)$ \\
+
+\texttt{\#L137} & \texttt{def} & \texttt{IsC2PlusBody} & Unit-perimeter $C^2_+$ convex body \\
+
+\texttt{\#L142} & \texttt{def} & \texttt{IsC2PlusRollingWidth} & $C^2_+$ rolling-width class \\
+
+\texttt{\#L146} & \texttt{def} & \texttt{IsCircleInvolution} & Orientation-preserving circle involution $(16)$ \\
+
+\texttt{\#L151} & \texttt{def} & \texttt{SatisfiesCurvatureInvolutionSystem} & Coupled system $(16)$--$(17)$ \\
+
+\texttt{\#L162} & \texttt{def} & \texttt{IsIsowidthPerturbation} & Open cone of $\pi$-antiperiodic perturbations $(20)$ \\
+
+\texttt{\#L169} & \texttt{def} & \texttt{SameRollingProfile} & Shift/reflection equivalence of rolling profiles \\
+
+\texttt{\#L174} & \texttt{def} & \texttt{IsPiecewiseStrictlyMonotonePeriodic} & Piecewise strictly monotone $1$-periodic class \\
+
+\texttt{\#L497} & \texttt{theorem} & \texttt{rolling\string_height\string_eq\string_widthFun} & Theorem~2.1 \\
+
+\texttt{\#L954} & \texttt{theorem} & \texttt{strictlyConvexBody\string_supportCurve\string_unique} & Theorem~2.2 \\
+
+\texttt{\#L997} & \texttt{theorem} & \texttt{smoothBoundary\string_iff\string_strictMono\string_arcLength} & Theorem~2.3 \\
+
+\texttt{\#L1170} & \texttt{theorem} & \texttt{rollingWidth\string_euclideanCircle} & Theorem~2.4 \\
+
+\texttt{\#L2069} & \texttt{theorem} & \texttt{isRollingWidthFunction\string_iff\string_cauchySine} & Theorem~3.1 \\
+
+\texttt{\#L2102} & \texttt{theorem} & \texttt{corner\string_strictlyConvexBody\string_iff\string_angleProfile} & Theorem~3.2 \\
+
+\texttt{\#L2133} & \texttt{theorem} & \texttt{corner\string_reuleauxTriangle\string_and\string_lens\string_dichotomy} & Theorem~3.3 \\
+
+\texttt{\#L3063} & \texttt{theorem} & \texttt{isC2PlusRollingWidth\string_iff\string_curvatureInvolution} & Theorem~4.1 \\
+
+\texttt{\#L3125} & \texttt{theorem} & \texttt{isowidth\string_fiber\string_cone\string_bijection} & Theorem~4.2 \\
+
+\texttt{\#L3197} & \texttt{theorem} & \texttt{rollingWidth\string_regularity\string_transfer} & Theorem~4.3 \\
+
+\texttt{\#L3354} & \texttt{theorem} & \texttt{centrallySymmetric\string_iff\string_halfShift\string_and\string_chordLaw} & Theorem~4.4 \\
+
+\texttt{\#L3579} & \texttt{theorem} & \texttt{asymmetric\string_harmonic\string_breaks\string_halfPeriod} & Theorem~4.5 \\
+
+\texttt{\#L4176} & \texttt{theorem} & \texttt{centrallySymmetric\string_rollingWidth\string_congruent\string_iff} & Theorem~5.2 \\
+
+\texttt{\#L4462} & \texttt{theorem} & \texttt{piecewiseStrictlyMonotone\string_rollingWidth\string_congruent\string_iff} & Theorem~5.3 \\
+
+\texttt{\#L4651} & \texttt{theorem} & \texttt{flatArc\string_rollingWidth\string_nonrigidity} & Theorem~5.4 \\
+
+\texttt{\#L6108} & \texttt{theorem} & \texttt{rollingWidth\string_range\string_and\string_multiplicity} & Theorem~6.1 \\
+
+\texttt{\#L6254} & \texttt{theorem} & \texttt{rollingWidth\string_universal\string_moment\string_identity} & Theorem~6.2 \\
+
+\texttt{\#L6282} & \texttt{theorem} & \texttt{rollingWidth\string_mean\string_area\string_inequality} & Theorem~6.3 \\
+
+\texttt{\#L6440} & \texttt{theorem} & \texttt{directionalWidth\string_not\string_rollingWidth} & Theorem~6.4 \\
+
+\texttt{\#L6636} & \texttt{theorem} & \texttt{rollingWidth\string_harmonic\string_log\string_and\string_Lp\string_bounds} & Theorem~6.5 \\
+
+\texttt{\#L6771} & \texttt{theorem} & \texttt{rollingWidth\string_Lp\string_local\string_threshold\string_seven} & Theorem~6.6 \\
+
+\texttt{\#L7131} & \texttt{theorem} & \texttt{rollingWidth\string_Lp\string_subcritical\string_symmetry\string_breaking} & Theorem~6.7 \\
+
+\texttt{\#L7944} & \texttt{theorem} & \texttt{rollingWidth\string_antipodal\string_trough\string_inequality} & Theorem~7.1 \\
+
+\texttt{\#L8091} & \texttt{theorem} & \texttt{smooth\string_decoy\string_not\string_rollingWidth} & Theorem~7.2 \\
+
+\texttt{\#L8166} & \texttt{theorem} & \texttt{rolling\string_width\string_characterization\string_summary} & Theorem~8.1 \\
+
+\end{longtable}
+}
+
+\begin{thebibliography}{99}
+
+\bibitem{ref01}
+E.~Barbier, \emph{Note sur le probl\`eme de l'aiguille et le jeu du joint couvert}, J.\ Math.\ Pures Appl.\ (2) \textbf{5} (1860), 273--286.
+
+\bibitem{ref02}
+W.~Blaschke, \emph{Konvexe Bereiche gegebener konstanter Breite und kleinsten Inhalts}, Math.\ Ann.\ \textbf{76} (1915), no.~4, 504--513, \url{https://doi.org/10.1007/BF01458221}
+
+\bibitem{ref03}
+T.~Bonnesen and W.~Fenchel, \emph{Theorie der konvexen K\"orper}, Ergeb.\ Math.\ Grenzgeb., vol.~3, Springer, Berlin, 1934, \url{https://doi.org/10.1007/978-3-642-47404-0}
+
+\bibitem{ref04}
+A.-L.~Cauchy, \emph{Note sur divers th\'eor\`emes relatifs \`a la rectification des courbes, et \`a la quadrature des surfaces}, C.\ R.\ Acad.\ Sci.\ Paris \textbf{13} (1841), 1060--1065.
+
+\bibitem{ref05}
+J.~P.~Fillmore, \emph{Symmetries of surfaces of constant width}, J.\ Differential Geom.\ \textbf{3} (1969), no.~1--2, 103--110, \url{https://doi.org/10.4310/jdg/1214428822}
+
+\bibitem{ref06}
+R.~J.~Gardner, \emph{Geometric Tomography}, 2nd ed., Encyclopedia Math.\ Appl., vol.~58, Cambridge Univ.\ Press, Cambridge, 2006, \url{https://doi.org/10.1017/CBO9781107341029}
+
+\bibitem{ref07}
+H.~Groemer, \emph{Geometric Applications of Fourier Series and Spherical Harmonics}, Encyclopedia Math.\ Appl., vol.~61, Cambridge Univ.\ Press, Cambridge, 1996, \url{https://doi.org/10.1017/CBO9780511530005}
+
+\bibitem{ref08}
+L.~Hall and S.~Wagon, \emph{Roads and wheels}, Math.\ Mag.\ \textbf{65} (1992), no.~5, 283--301, \url{https://doi.org/10.1080/0025570X.1992.11996043}
+
+\bibitem{ref09}
+P.~C.~Hammer, \emph{Convex curves of constant Minkowski breadth}, in \emph{Convexity}, Proc.\ Sympos.\ Pure Math., vol.~7, Amer.\ Math.\ Soc., Providence, RI, 1963, pp.~291--304, \url{https://doi.org/10.1090/pspum/007/0154185}
+
+\bibitem{ref10}
+M.~Kallay, \emph{Reconstruction of a plane convex body from the curvature of its boundary}, Israel J.\ Math.\ \textbf{17} (1974), no.~2, 149--161, \url{https://doi.org/10.1007/BF02882234}
+
+\bibitem{ref11}
+H.~Martini, L.~Montejano, and D.~Oliveros, \emph{Bodies of Constant Width: An Introduction to Convex Geometry with Applications}, Birkh\"auser/Springer, Cham, 2019, \url{https://doi.org/10.1007/978-3-030-03868-7}
+
+\bibitem{ref12}
+A.~P.~Mellish, \emph{Notes on differential geometry}, Ann.\ of Math.\ (2) \textbf{32} (1931), no.~1, 181--190, \url{https://doi.org/10.2307/1968423}
+
+\bibitem{ref13}
+H.~Minkowski, \emph{Volumen und Oberfl\"ache}, Math.\ Ann.\ \textbf{57} (1903), no.~4, 447--495, \url{https://doi.org/10.1007/BF01445180}
+
+\bibitem{ref14}
+Joseph O'Rourke, \emph{Rolling/width functions: Characterization?}, MathOverflow question 291143, asked January 20, 2018, last edited January 22, 2018, \url{https://mathoverflow.net/questions/291143}
+
+\bibitem{ref15}
+R.~Schneider, \emph{Convex Bodies: The Brunn--Minkowski Theory}, 2nd expanded ed., Encyclopedia Math.\ Appl., vol.~151, Cambridge Univ.\ Press, Cambridge, 2014, \url{https://doi.org/10.1017/CBO9781139003858}
+
+\end{thebibliography}
+
+\end{document}
